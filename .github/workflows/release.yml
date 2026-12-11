@@ -35,8 +35,8 @@ jobs:
         working-directory: client
         run: |
           dart run build_runner build --delete-conflicting-outputs
-          flutter build apk --release --build-name=${{ github.ref_name }} --build-number=${{ github.run_number }} --dart-define=SYNCE_API_URL=https://api.synce.natanim.dev
-          flutter build apk --release --split-per-abi --build-name=${{ github.ref_name }} --build-number=${{ github.run_number }} --dart-define=SYNCE_API_URL=https://api.synce.natanim.dev
+          flutter build apk --release --build-name=${{ github.ref_name }} --build-number=${{ github.run_number }} --dart-define=SYNCE_API_URL=https://api.synce.natanim.com
+          flutter build apk --release --split-per-abi --build-name=${{ github.ref_name }} --build-number=${{ github.run_number }} --dart-define=SYNCE_API_URL=https://api.synce.natanim.com
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
@@ -58,7 +58,7 @@ jobs:
         working-directory: client
         run: |
           dart run build_runner build --delete-conflicting-outputs
-          flutter build windows --release --dart-define=SYNCE_API_URL=https://api.synce.natanim.dev
+          flutter build windows --release --dart-define=SYNCE_API_URL=https://api.synce.natanim.com
       - name: install nsis
         run: choco install nsis --no-progress -y
       - name: build installer
