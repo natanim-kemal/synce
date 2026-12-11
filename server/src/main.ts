@@ -6,7 +6,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.enableCors({
-    origin: 'https://synce.natanim.dev',
+    origin: 'https://synce.natanim.com',
     credentials: true,
   });
 
