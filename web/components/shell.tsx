@@ -73,9 +73,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <button type="button" className="icon-btn" onClick={toggleSync} aria-label={state === 'PAUSED' ? 'Resume sync' : 'Pause sync'}>
               <Icon name={state === 'PAUSED' ? 'play' : 'pause'} />
             </button>
-            <button type="button" className="icon-btn" onClick={() => router.push('/settings')} aria-label="Settings">
-              <Icon name="gear-six" />
-            </button>
             <input
               ref={inputRef}
               type="file"
