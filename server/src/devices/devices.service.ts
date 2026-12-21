@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -116,6 +116,14 @@ export class DevicesService {
             throw new UnauthorizedException('Unknown device');
         }
         return device;
+    }
+
+    async authenticateApproved(token: string) {
+        const device = await this.authenticate(token);
+        if (device.status !== 'APPROVED' || !device.userId) {
+            throw new ForbiddenException('Device is not approved yet');
+        }
+        return device as typeof device & { userId: string };
     }
 
     async me(token: string) {
