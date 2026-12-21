@@ -6,6 +6,7 @@ import { PrismaService } from '../prisma/prisma.service';
 describe('SyncService', () => {
   let service: SyncService;
   let prisma: any;
+  let gateway: any;
 
   beforeEach(() => {
     prisma = {
@@ -14,7 +15,8 @@ describe('SyncService', () => {
         update: jest.fn(),
       },
     };
-    service = new SyncService(prisma as PrismaService);
+    gateway = { notifyState: jest.fn() };
+    service = new SyncService(prisma as PrismaService, gateway);
   });
 
   it('is defined', () => {
@@ -46,5 +48,6 @@ describe('SyncService', () => {
       data: { syncState: SyncState.PAUSED },
       select: { syncState: true },
     });
+    expect(gateway.notifyState).toHaveBeenCalledWith('u1', SyncState.PAUSED);
   });
 });
