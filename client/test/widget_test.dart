@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'package:synce/main.dart';
 import 'package:synce/logic/auth_provider.dart';
@@ -14,6 +15,10 @@ class _Unauthenticated extends AuthNotifier {
 }
 
 void main() {
+  setUp(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+  });
+
   testWidgets('shows the login screen when there is no session', (WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -23,8 +28,8 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Welcome Back'), findsOneWidget);
-    expect(find.text('Login'), findsOneWidget);
-    expect(find.text('Create Account'), findsOneWidget);
+    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(find.text('Log in'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
   });
 }
