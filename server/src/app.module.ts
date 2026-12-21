@@ -6,6 +6,7 @@ import { StorageModule } from './storage/storage.module';
 import { SyncModule } from './sync/sync.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { FilesModule } from './files.module';
+import { FoldersModule } from './folders/folders.module';
 import { DevicesModule } from './devices/devices.module';
 import { HealthModule } from './health/health.module';
 import { ConfigModule } from '@nestjs/config';
@@ -25,6 +26,7 @@ import { APP_FILTER, APP_GUARD } from '@nestjs/core';
     PrismaModule,
     FilesModule,
     DevicesModule,
+    FoldersModule,
     HealthModule,
   ],
   controllers: [AppController],
