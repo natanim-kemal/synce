@@ -8,12 +8,17 @@ export type AgentConfig = {
   deviceId?: string;
   name?: string;
   platform?: string;
+  baseDir?: string;
   syncthingUrl?: string;
   syncthingApiKey?: string;
 };
 
 export function defaultConfigPath() {
   return process.env.SYNCE_AGENT_CONFIG || join(homedir(), '.synce-agent', 'config.json');
+}
+
+export function defaultBaseDir() {
+  return join(homedir(), 'Synce');
 }
 
 export async function loadConfig(path = defaultConfigPath()): Promise<AgentConfig> {
