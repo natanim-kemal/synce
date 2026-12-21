@@ -7,6 +7,7 @@ describe('FoldersService', () => {
     let service: FoldersService;
     let prisma: any;
     let devices: any;
+    let gateway: any;
 
     beforeEach(() => {
         prisma = {
@@ -17,7 +18,8 @@ describe('FoldersService', () => {
             },
         };
         devices = { authenticateApproved: jest.fn() };
-        service = new FoldersService(prisma as PrismaService, devices as DevicesService);
+        gateway = { notifyFolders: jest.fn() };
+        service = new FoldersService(prisma as PrismaService, devices as DevicesService, gateway);
     });
 
     it('creates a folder with a trimmed name', async () => {
@@ -29,6 +31,7 @@ describe('FoldersService', () => {
         expect(prisma.folder.create).toHaveBeenCalledWith(expect.objectContaining({
             data: { userId: 'u1', name: 'Books' },
         }));
+        expect(gateway.notifyFolders).toHaveBeenCalledWith('u1');
     });
 
     it('rejects an empty or oversized name', async () => {
@@ -48,6 +51,7 @@ describe('FoldersService', () => {
 
         await expect(service.remove('u1', 'f1')).resolves.toEqual({ id: 'f1', deleted: true });
         expect(prisma.folder.deleteMany).toHaveBeenCalledWith({ where: { id: 'f1', userId: 'u1' } });
+        expect(gateway.notifyFolders).toHaveBeenCalledWith('u1');
     });
 
     it('returns not found when the folder is not owned by the user', async () => {
