@@ -23,7 +23,26 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<SyncState>('RUNNING');
   const [upload, setUpload] = useState<{ name: string; percent: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [pull, setPull] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const pullStart = useRef<number | null>(null);
+
+  const onTouchStart = (event: React.TouchEvent) => {
+    if ((mainRef.current?.scrollTop ?? 0) <= 0) pullStart.current = event.touches[0].clientY;
+  };
+
+  const onTouchMove = (event: React.TouchEvent) => {
+    if (pullStart.current === null) return;
+    const dy = event.touches[0].clientY - pullStart.current;
+    setPull(dy > 0 ? Math.min(dy * 0.5, 80) : 0);
+  };
+
+  const onTouchEnd = () => {
+    if (pull > 56) window.location.reload();
+    setPull(0);
+    pullStart.current = null;
+  };
 
   useEffect(() => {
     if (ready && !token) router.replace('/login');
@@ -91,7 +110,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </header>
-      <main className="app-main">
+      <main ref={mainRef} className="app-main" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
+        {pull > 0 ? (
+          <div className="pull-indicator" style={{ height: pull }}>
+            <Icon name="arrows-clockwise" className={pull > 56 ? 'is-ready' : ''} />
+          </div>
+        ) : null}
         <div className={`app-thread${state === 'PAUSED' ? ' is-paused' : ''}`} />
         {children}
       </main>
