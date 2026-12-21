@@ -114,7 +114,7 @@ class _DesktopSettings extends ConsumerWidget {
                   const SectionLabel('Account', padding: EdgeInsets.only(top: 8, bottom: 10)),
                   _SettingsCard(children: [
                     _InfoRow(
-                      icon: Ph.userCircle,
+                      icon: Ph.user,
                       title: email ?? 'Signed in',
                       subtitle: 'Signed in · ${_devicesSubtitle(devices.length, pending)}',
                       avatar: true,
@@ -161,7 +161,7 @@ class _AccountHead extends StatelessWidget {
         width: 54,
         height: 54,
         decoration: BoxDecoration(color: p.blueTint, borderRadius: BorderRadius.circular(SynceRadius.pill)),
-        child: Icon(Ph.userCircle, size: 26, color: p.blueInk),
+        child: Icon(Ph.user, size: 26, color: p.blueInk),
       ),
       const SizedBox(width: 14),
       Expanded(
