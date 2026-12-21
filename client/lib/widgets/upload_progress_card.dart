@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../logic/upload_progress_provider.dart';
+import '../theme.dart';
+import 'synce_ui.dart';
 
 class UploadProgressCard extends ConsumerWidget {
   final String fileId;
@@ -11,57 +13,47 @@ class UploadProgressCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final uploadState = ref.watch(uploadProgressProvider);
     final progress = uploadState[fileId];
-
     if (progress == null) return const SizedBox.shrink();
 
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children:[ Text(
-              progress.fileName,
-              style: Theme.of(context).textTheme.titleMedium,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: LinearProgressIndicator(
-                    value: progress.progress,
-                    backgroundColor: Colors.grey[300],
-                    minHeight: 8,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  progress.isComplete ? '✓' : '${progress.percentage}%',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: progress.isComplete ? Colors.green : null,
-                  ),
-                ),
-              ],
-            ),
-            if (!progress.isComplete) ...[
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    ref.read(uploadProgressProvider.notifier).cancelUpload(fileId);
-                  },
-                  child: const Text('Cancel'),
-                ),
-              ),
-            ],
-          ],
+    final p = SyncePalette.of(context);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(16),
+      decoration: sheetDecoration(context),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+        Text(
+          progress.fileName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: SynceText.label(p.ink).copyWith(fontSize: 14, fontWeight: FontWeight.w600),
         ),
-      ),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(child: ProgressBar(value: progress.progress, complete: progress.isComplete)),
+          const SizedBox(width: 12),
+          SizedBox(
+            width: 48,
+            child: progress.isComplete
+                ? Text('done', textAlign: TextAlign.right, style: SynceText.mono(p.success, size: 11, weight: FontWeight.w600))
+                : Text('${progress.percentage}%', textAlign: TextAlign.right, style: SynceText.mono(p.ink, size: 11, weight: FontWeight.w600)),
+          ),
+        ]),
+        if (!progress.isComplete) ...[
+          const SizedBox(height: 6),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => ref.read(uploadProgressProvider.notifier).cancelUpload(fileId),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(0, 30),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                textStyle: SynceText.label(p.muted).copyWith(fontSize: 12),
+              ),
+              child: const Text('Cancel'),
+            ),
+          ),
+        ],
+      ]),
     );
   }
 }
@@ -72,11 +64,13 @@ class UploadProgressList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final uploads = ref.watch(uploadProgressProvider);
-
     if (uploads.isEmpty) return const SizedBox.shrink();
 
-    return Column(
-      children: uploads.keys.map((fileId) => UploadProgressCard(fileId: fileId)).toList(),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+      child: Column(
+        children: uploads.keys.map((fileId) => UploadProgressCard(fileId: fileId)).toList(),
+      ),
     );
   }
 }
