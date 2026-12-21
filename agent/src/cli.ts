@@ -2,12 +2,13 @@ import { randomBytes } from 'node:crypto';
 import { hostname } from 'node:os';
 import { parseArgs } from 'node:util';
 import { AgentApi } from './api.ts';
-import type { SyncState } from './api.ts';
+import type { DevicePeer, Folder, SyncState } from './api.ts';
 import { applySyncState } from './agent.ts';
 import { defaultBaseDir, defaultConfigPath, loadConfig, saveConfig } from './config.ts';
 import type { AgentConfig } from './config.ts';
 import { provisionSyncthing } from './provision.ts';
 import { SyncthingClient } from './syncthing.ts';
+import { AgentSocket } from './ws.ts';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -22,7 +23,6 @@ function parse(argv: string[]) {
       'data-dir': { type: 'string' },
       'syncthing-url': { type: 'string' },
       'syncthing-api-key': { type: 'string' },
-      interval: { type: 'string' },
     },
   }).values;
 }
@@ -96,51 +96,71 @@ async function run(argv: string[]) {
   const engine = config.syncthingUrl && config.syncthingApiKey
     ? new SyncthingClient(config.syncthingUrl, config.syncthingApiKey)
     : null;
-  const interval = Number(values.interval || process.env.SYNCE_AGENT_INTERVAL || 10000);
+
+  let folders: Folder[] = [];
+  let peers: DevicePeer[] = [];
+  let desiredState: SyncState | null = null;
   let lastState: SyncState | null = null;
   let lastFolders = '';
-  let lastProvision = '';
+  let chain: Promise<void> = Promise.resolve();
+  let retryTimer: NodeJS.Timeout | null = null;
 
-  for (;;) {
-    try {
-      const me = await api.me(config.token);
-      if (me.status !== 'APPROVED') {
-        throw new Error(`Device is ${me.status}`);
-      }
-      const { state } = await api.state(config.token);
-      lastState = await applySyncState(engine, state, lastState);
-      const folders = await api.folders(config.token);
-
-      if (engine) {
-        const info = await engine.systemInfo();
-        if (me.engineDeviceId !== info.engineDeviceId || me.engineVersion !== info.engineVersion) {
-          await api.updateEngine(config.token, info);
-        }
-        const peers = await api.devices(config.token);
-        const signature = JSON.stringify({
-          selfId: info.engineDeviceId,
-          peers: peers.map((peer) => [peer.engineDeviceId, peer.name]),
-          folders: folders.map((folder) => [folder.id, folder.name]),
-        });
-        if (signature !== lastProvision) {
-          const result = await provisionSyncthing(engine, info.engineDeviceId, peers, folders, baseDir);
-          lastProvision = signature;
-          if (result.devicesAdded || result.foldersAdded || result.foldersUpdated) {
-            console.log(`Provisioned Syncthing: ${result.devicesAdded} devices, ${result.foldersAdded} new folders, ${result.foldersUpdated} updated folders`);
-          }
-        }
-      } else {
-        const signature = folders.map((folder) => `${folder.id}:${folder.name}`).join(',');
-        if (signature !== lastFolders) {
-          lastFolders = signature;
-          console.log(`Folders: ${folders.map((folder) => folder.name).join(', ') || 'none'}`);
-        }
-      }
-    } catch (error) {
-      console.error(error instanceof Error ? error.message : error);
+  function scheduleRetry() {
+    if (retryTimer) {
+      return;
     }
-    await sleep(interval);
+    retryTimer = setTimeout(() => {
+      retryTimer = null;
+      enqueue();
+    }, 10000);
   }
+
+  async function provisionNow() {
+    if (!engine) {
+      const signature = folders.map((folder) => `${folder.id}:${folder.name}`).join(',');
+      if (signature !== lastFolders) {
+        lastFolders = signature;
+        console.log(`Folders: ${folders.map((folder) => folder.name).join(', ') || 'none'}`);
+      }
+      return;
+    }
+    const info = await engine.systemInfo();
+    const me = await api.me(config.token);
+    if (me.engineDeviceId !== info.engineDeviceId || me.engineVersion !== info.engineVersion) {
+      await api.updateEngine(config.token, info);
+    }
+    const result = await provisionSyncthing(engine, info.engineDeviceId, peers, folders, baseDir);
+    if (result.devicesAdded || result.foldersAdded || result.foldersUpdated) {
+      console.log(`Provisioned Syncthing: ${result.devicesAdded} devices, ${result.foldersAdded} new folders, ${result.foldersUpdated} updated folders`);
+    }
+    if (desiredState) {
+      lastState = await applySyncState(engine, desiredState, lastState);
+    }
+  }
+
+  function enqueue() {
+    chain = chain.then(provisionNow).catch((error) => {
+      console.error(error instanceof Error ? error.message : error);
+      scheduleRetry();
+    });
+  }
+
+  const socket = new AgentSocket(config.serverUrl, config.token, {
+    onOpen: () => enqueue(),
+    onState: (state) => {
+      desiredState = state;
+      enqueue();
+    },
+    onFolders: (next) => {
+      folders = next;
+      enqueue();
+    },
+    onDevices: (next) => {
+      peers = next;
+      enqueue();
+    },
+  });
+  socket.start();
 }
 
 async function status(argv: string[]) {
