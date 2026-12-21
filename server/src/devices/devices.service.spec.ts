@@ -68,4 +68,16 @@ describe('DevicesService', () => {
 
     await expect(service.authenticate('t'.repeat(32))).rejects.toThrow('Unknown device');
   });
+
+  it('rejects an unapproved device token', async () => {
+    prisma.device.findUnique.mockResolvedValue({ id: 'd1', status: 'PENDING', userId: null });
+
+    await expect(service.authenticateApproved('t'.repeat(32))).rejects.toThrow('Device is not approved yet');
+  });
+
+  it('returns the approved device owner', async () => {
+    prisma.device.findUnique.mockResolvedValue({ id: 'd1', status: 'APPROVED', userId: 'u1' });
+
+    await expect(service.authenticateApproved('t'.repeat(32))).resolves.toMatchObject({ id: 'd1', userId: 'u1' });
+  });
 });
