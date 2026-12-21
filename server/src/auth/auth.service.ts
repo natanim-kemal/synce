@@ -1,8 +1,30 @@
-import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
+import { BadRequestException, Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
 import { Prisma } from '@prisma/client';
+
+const PASSWORD_MIN_LENGTH = 10;
+
+export function passwordProblems(password: string): string[] {
+    const problems: string[] = [];
+    if (password.length < PASSWORD_MIN_LENGTH) {
+        problems.push(`at least ${PASSWORD_MIN_LENGTH} characters`);
+    }
+    if (!/[a-z]/.test(password)) {
+        problems.push('a lowercase letter');
+    }
+    if (!/[A-Z]/.test(password)) {
+        problems.push('an uppercase letter');
+    }
+    if (!/\d/.test(password)) {
+        problems.push('a number');
+    }
+    if (!/[^A-Za-z0-9]/.test(password)) {
+        problems.push('a symbol');
+    }
+    return problems;
+}
 
 @Injectable()
 export class AuthService {
@@ -29,7 +51,12 @@ export class AuthService {
     }
 
     async register(data: any) {
-        const hashedPassword = await bcrypt.hash(data.password, 10);
+        const password = typeof data?.password === 'string' ? data.password : '';
+        const problems = passwordProblems(password);
+        if (problems.length > 0) {
+            throw new BadRequestException(`Password must contain ${problems.join(', ')}`);
+        }
+        const hashedPassword = await bcrypt.hash(password, 10);
         try {
             const user = await this.prisma.user.create({
                 data: {
