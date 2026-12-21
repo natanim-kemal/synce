@@ -10,7 +10,7 @@ The backend is the file store and the sync source of truth today.
 2. Other devices poll `GET /sync/changes?since=...` and pick up new, updated and deleted files.
 3. Downloads go through `GET /files/download/:id`, which redirects to a presigned S3 URL.
 
-Planned and partially built: a Syncthing-based control plane where device agents run the local engine and talk to the backend. The server supports device enrollment and pairing, per-user folders, and a per-user desired sync state. The agent under `agent/` enrolls with a pairing code, reports its Syncthing device ID, provisions peers and folders, polls the desired sync state, and forwards pause/resume to a local Syncthing instance. The S3 upload/download path stays as the fallback relay for devices that cannot reach each other directly.
+Planned and partially built: a Syncthing-based control plane where device agents run the local engine and talk to the backend. The server supports device enrollment and pairing, per-user folders, a per-user desired sync state, and an authenticated WebSocket for agents. The agent under `agent/` enrolls with a pairing code, reports its Syncthing device ID, provisions peers and folders, listens for state, folder and peer snapshots, and forwards pause/resume to a local Syncthing instance. The S3 upload/download path stays as the fallback relay for devices that cannot reach each other directly.
 
 ## Features
 
@@ -194,6 +194,7 @@ synce/
 - `GET /agent/devices` - List other approved devices of the same user with a reported engine device ID (requires approved device)
 - `GET /agent/folders` - List the device owner's folders (requires approved device)
 - `GET /agent/state` - Read the device owner's sync state (requires approved device)
+- `WS /agent/ws` - WebSocket channel for approved devices (Bearer device token header); pushes `state`, `folders` and `devices` snapshots on connect and on changes
 
 ### Health
 - `GET /health` - Database and storage checks, `503` when degraded
@@ -202,16 +203,17 @@ User endpoints require `Authorization: Bearer <jwt>`; `/agent/*` endpoints (exce
 
 ## Device agent
 
-The agent lives in `agent/` and runs with Node 26 directly (no dependencies).
+The agent lives in `agent/` and runs with Node 26 directly; its only dependency is `ws`.
 
 ```bash
 cd agent
+npm install
 npm run enroll -- --server http://localhost:3000 --name "My PC" --syncthing-url http://127.0.0.1:8384 --syncthing-api-key <key>
 # approve the printed pairing code in the Synce app, then:
 npm run start
 ```
 
-`npm run enroll` reads the local Syncthing device ID and version, stores the server URL, device token, optional Syncthing settings and optional base directory in `~/.synce-agent/config.json` (override with `--config` or `SYNCE_AGENT_CONFIG`). `npm run start` polls `/agent/me`, `/agent/state`, `/agent/folders` and `/agent/devices` every 10 seconds: it pauses or resumes Syncthing when the desired state changes, adds other approved devices as Syncthing peers, and creates or updates Syncthing folders with ID equal to the server folder and local path `<base dir>/<sanitized folder name>-<first 8 chars of folder id>`. The base dir defaults to `~/Synce` and can be set with `--data-dir` on `enroll` or `run`. Existing Syncthing folders are never deleted and their paths are not changed.
+`npm run enroll` reads the local Syncthing device ID and version, stores the server URL, device token, optional Syncthing settings and optional base directory in `~/.synce-agent/config.json` (override with `--config` or `SYNCE_AGENT_CONFIG`). `npm run start` opens an authenticated WebSocket to `/agent/ws`, reconnects with backoff, reports its Syncthing device ID, pauses or resumes Syncthing when the desired state changes, adds other approved devices as Syncthing peers, and creates or updates Syncthing folders with ID equal to the server folder and local path `<base dir>/<sanitized folder name>-<first 8 chars of folder id>`. The base dir defaults to `~/Synce` and can be set with `--data-dir` on `enroll` or `run`. Local Syncthing provisioning is retried every 10 seconds until it succeeds. Existing Syncthing folders are never deleted and their paths are not changed.
 
 ## Development
 
@@ -232,6 +234,7 @@ flutter test
 **Agent:**
 ```bash
 cd agent
+npm install
 npm test
 ```
 
