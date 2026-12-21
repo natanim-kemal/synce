@@ -178,8 +178,8 @@ synce/
 ### Devices
 - `GET /sync/devices` - List the user's devices
 - `GET /sync/devices/:id` - Get one device
-- `POST /sync/devices/pair` - Approve a pending device with `{ pairingCode }`
-- `POST /sync/devices/:id/pair` - Approve a specific pending device with `{ pairingCode }`
+- `POST /sync/devices/pair` - Approve a pending device with `{ code }`
+- `POST /sync/devices/:id/pair` - Approve a specific pending device with `{ code }`
 - `DELETE /sync/devices/:id` - Revoke a device
 
 ### Folders
