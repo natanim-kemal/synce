@@ -136,12 +136,14 @@ export default function LibraryPage() {
 
       <div className="desktop-only">
         <MetaLine label={label} trailing={`${count} ${fileWord}`} paused={paused} />
-        <div className="dhead" style={{ gridTemplateColumns: COLUMNS }}>
-          <span>Name</span>
-          <span>Last modified</span>
-          <span style={{ textAlign: 'right' }}>Size</span>
-          <span />
-        </div>
+        {count > 0 ? (
+          <div className="dhead" style={{ gridTemplateColumns: COLUMNS }}>
+            <span>Name</span>
+            <span>Last modified</span>
+            <span style={{ textAlign: 'right' }}>Size</span>
+            <span />
+          </div>
+        ) : null}
         <div className="grow">
           {error ? (
             <div className="empty-state">
