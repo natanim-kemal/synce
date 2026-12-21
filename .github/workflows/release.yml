@@ -6,7 +6,37 @@ on:
       - 'v*'
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: client
+      - run: dart run build_runner build --delete-conflicting-outputs
+        working-directory: client
+      - run: flutter analyze --no-fatal-infos
+        working-directory: client
+      - run: flutter test
+        working-directory: client
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: server
+      - run: npx prisma generate
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://user:pass@localhost:5432/synce
+      - run: npm test
+        working-directory: server
+
   android:
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -46,6 +76,7 @@ jobs:
             client/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
 
   windows:
+    needs: verify
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v5
