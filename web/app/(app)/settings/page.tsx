@@ -108,7 +108,7 @@ export default function SettingsPage() {
         </div>
         <div className="account-head">
           <div className="avatar-lg">
-            <Icon name="user-circle" />
+            <Icon name="user" />
           </div>
           <div>
             <div className="account-name">{email ?? 'Signed in'}</div>
@@ -154,7 +154,7 @@ export default function SettingsPage() {
             <div className="settings-card">
               <div className="row">
                 <div className="avatar-lg">
-                  <Icon name="user-circle" />
+                  <Icon name="user" />
                 </div>
                 <div className="row-main">
                   <div className="row-title">
