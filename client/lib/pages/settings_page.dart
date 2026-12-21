@@ -54,7 +54,7 @@ class _MobileSettings extends ConsumerWidget {
         const _SettingsCard(children: [_ThemeRow()]),
         const SectionLabel('About'),
         const _SettingsCard(children: [
-          _InfoRow(icon: Ph.info, title: 'Version', subtitle: '1.0.0'),
+          _InfoRow(icon: Ph.info, title: 'Version', subtitle: '0.1.3'),
         ]),
         const SizedBox(height: 22),
         Center(
@@ -86,7 +86,7 @@ class _DesktopSettings extends ConsumerWidget {
             const SizedBox(height: 12),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(
-                child: Column(children: [
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   const SectionLabel('Sync', padding: EdgeInsets.only(top: 8, bottom: 10)),
                   _SettingsCard(children: [
                     _EngineRow(),
@@ -109,7 +109,7 @@ class _DesktopSettings extends ConsumerWidget {
               ),
               const SizedBox(width: 32),
               Expanded(
-                child: Column(children: [
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   const SectionLabel('Account', padding: EdgeInsets.only(top: 8, bottom: 10)),
                   _SettingsCard(children: [
                     _InfoRow(
@@ -121,7 +121,7 @@ class _DesktopSettings extends ConsumerWidget {
                   ]),
                   const SectionLabel('About'),
                   const _SettingsCard(children: [
-                    _InfoRow(icon: Ph.info, title: 'Version', subtitle: '1.0.0'),
+                    _InfoRow(icon: Ph.info, title: 'Version', subtitle: '0.1.3'),
                   ]),
                   const SizedBox(height: 22),
                   Align(
