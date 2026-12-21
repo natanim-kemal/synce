@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useState } from 'react';
 import { AuthCover } from '@/components/auth-cover';
 import { Field, Icon } from '@/components/ui';
@@ -48,7 +49,7 @@ export default function RegisterPage() {
         {busy ? 'Creating account...' : 'Create account'}
       </button>
       <div className="cover-foot">
-        Already have an account? <a href="/login">Log in</a>
+        Already have an account? <Link href="/login">Log in</Link>
       </div>
     </AuthCover>
   );
