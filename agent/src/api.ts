@@ -2,6 +2,8 @@ export type EnrollInput = {
   name: string;
   platform: string;
   token: string;
+  engineDeviceId?: string;
+  engineVersion?: string;
 };
 
 export type EnrollResult = {
@@ -15,6 +17,16 @@ export type DeviceInfo = {
   name: string;
   platform: string;
   status: string;
+  engineDeviceId?: string | null;
+  engineVersion?: string | null;
+};
+
+export type DevicePeer = {
+  id: string;
+  name: string;
+  platform: string;
+  engineDeviceId: string | null;
+  engineVersion?: string | null;
 };
 
 export type Folder = {
@@ -65,6 +77,18 @@ export class AgentApi {
 
   me(token: string) {
     return this.request<DeviceInfo>('/agent/me', { headers: this.authorized(token) });
+  }
+
+  updateEngine(token: string, input: { engineDeviceId: string; engineVersion: string }) {
+    return this.request<{ id: string; engineDeviceId: string; engineVersion: string }>('/agent/me', {
+      method: 'PATCH',
+      headers: { ...this.authorized(token), 'content-type': 'application/json' },
+      body: JSON.stringify(input),
+    });
+  }
+
+  devices(token: string) {
+    return this.request<DevicePeer[]>('/agent/devices', { headers: this.authorized(token) });
   }
 
   folders(token: string) {
