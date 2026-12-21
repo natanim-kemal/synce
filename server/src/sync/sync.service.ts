@@ -1,10 +1,14 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { SyncState } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { AgentGatewayService } from '../gateway/agent-gateway.service';
 
 @Injectable()
 export class SyncService {
-    constructor(private prisma: PrismaService) { }
+    constructor(
+        private prisma: PrismaService,
+        private gateway: AgentGatewayService,
+    ) { }
 
     async getState(userId: string) {
         const user = await this.prisma.user.findUnique({
@@ -23,6 +27,7 @@ export class SyncService {
             data: { syncState: state },
             select: { syncState: true },
         });
+        this.gateway.notifyState(userId, user.syncState);
         return { state: user.syncState };
     }
 
