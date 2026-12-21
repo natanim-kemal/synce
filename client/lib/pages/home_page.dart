@@ -47,11 +47,6 @@ class _MobileLibrary extends ConsumerWidget {
                 child: Row(children: [
                   Expanded(child: Text('Synce', style: SynceText.wordmark(p.ink))),
                   const SyncControlButton(),
-                  SynceIconButton(
-                    icon: Ph.gearSix,
-                    tooltip: 'Settings',
-                    onPressed: () => ref.read(navigationProvider.notifier).state = 3,
-                  ),
                 ]),
               ),
               const SyncThread(),
