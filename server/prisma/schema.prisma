@@ -15,6 +15,7 @@ model User {
   updatedAt DateTime @updatedAt
   files     File[]
   devices   Device[]
+  folders   Folder[]
 }
 
 enum DeviceStatus {
@@ -43,6 +44,19 @@ model Device {
 
   @@index([userId])
   @@index([status])
+}
+
+model Folder {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+  @@index([userId])
 }
 
 model File {
