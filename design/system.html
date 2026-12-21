@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synce · Design system v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="system.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="wordmark">Synce</span>
+  <nav>
+    <a href="#color">Color</a>
+    <a href="#type">Type</a>
+    <a href="#icons">Icons</a>
+    <a href="#shape">Shape</a>
+    <a href="#space">Space</a>
+    <a href="#components">Components</a>
+    <a href="#nav">Navigation</a>
+    <a href="#signature">Signature</a>
+    <a href="home.html" style="margin-left: 8px">Home</a>
+    <a href="screens.html">Screens v2</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button class="seg is-active" data-theme-set="light">Light</button>
+    <button class="seg" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <h1>Paper, ink, and one blue signal.</h1>
+    <p>Synce's design system v2. The app is a quiet document index: warm paper ground, ink text, one saturated blue reserved for the things that are alive (sync, selection, attention). Shapes are soft and generous, borders are hairlines, and shadows only lift what actually floats.</p>
+    <div class="meta">
+      <span class="tag"><i class="ph ph-squares-four"></i>Built on your reference</span>
+      <span class="tag"><i class="ph ph-drop"></i>Accent: blue, not green</span>
+      <span class="tag"><i class="ph ph-airplane"></i>Icons: Phosphor, one weight</span>
+      <span class="tag"><i class="ph ph-text-aa"></i>Type: Onest + JetBrains Mono</span>
+    </div>
+  </section>
+
+  <section class="section" id="color">
+    <div class="section-head">
+      <h2>Color</h2>
+      <p>Warm neutrals carry the whole surface. Blue is the only saturated voice, and it always means something: primary action, active state, live sync, or a device waiting for you. Status never invents new hues, it borrows blue, ink or muted.</p>
+    </div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--paper)"></div>
+        <div class="meta"><span class="name">Paper</span><span class="hex">L #f6f4ee · D #121417</span><span class="role">App ground</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--surface)"></div>
+        <div class="meta"><span class="name">Surface</span><span class="hex">L #ffffff · D #1a1d21</span><span class="role">Cards, sheets, dialogs</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--surface-2)"></div>
+        <div class="meta"><span class="name">Surface 2</span><span class="hex">L #fbfaf6 · D #202329</span><span class="role">Tiles, quiet fills</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--ink)"></div>
+        <div class="meta"><span class="name">Ink</span><span class="hex">L #15171a · D #f1efe9</span><span class="role">Primary text, icons</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--muted)"></div>
+        <div class="meta"><span class="name">Muted</span><span class="hex">L #7c786f · D #9b978e</span><span class="role">Secondary text, meta</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--hairline)"></div>
+        <div class="meta"><span class="name">Hairline</span><span class="hex">L #e7e2d7 · D #2a2e34</span><span class="role">Borders, dividers</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--blue)"></div>
+        <div class="meta"><span class="name">Signal blue</span><span class="hex">L #1d4ed8 · D #2f5bea</span><span class="role">Primary action, live state</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--blue-tint)"></div>
+        <div class="meta"><span class="name">Blue tint</span><span class="hex">L #e9edfb · D rgba 15%</span><span class="role">Active chips, banners</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--success)"></div>
+        <div class="meta"><span class="name">Success</span><span class="hex">L #2e7d32 · D #8fd18d</span><span class="role">Completed transfer only</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip-color" style="background: var(--danger)"></div>
+        <div class="meta"><span class="name">Danger</span><span class="hex">L #b3261e · D #f2998f</span><span class="role">Delete, failure</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="type">
+    <div class="section-head">
+      <h2>Type</h2>
+      <p>One family does the talking: Onest, a warm geometric sans that stays legible at small sizes. JetBrains Mono is reserved for machine facts only: pairing codes, sizes, timestamps. No display face, no second voice.</p>
+    </div>
+    <div class="type-specimens">
+      <div class="type-row"><span class="label">display · 32 / 600</span><span class="sample t-display">Your library</span></div>
+      <div class="type-row"><span class="label">heading · 24 / 600</span><span class="sample t-h1">Sync is paused</span></div>
+      <div class="type-row"><span class="label">title · 20 / 600</span><span class="sample t-h2">Pair a device</span></div>
+      <div class="type-row"><span class="label">subtitle · 16 / 600</span><span class="sample t-title">contract-final.pdf</span></div>
+      <div class="type-row"><span class="label">body · 14.5 / 400</span><span class="sample t-body">Files added on any device appear on the others. The server keeps the list, your devices move the paper.</span></div>
+      <div class="type-row"><span class="label">label · 13 / 500</span><span class="sample t-label">Upload PDF</span></div>
+      <div class="type-row"><span class="label">caption · 12 / 400</span><span class="sample t-caption">Last synced 2 minutes ago</span></div>
+      <div class="type-row"><span class="label">mono · 13 / 500</span><span class="sample t-mono">240.3 KB · Today, 14:32</span></div>
+      <div class="type-row"><span class="label">code · 22 / 600</span><span class="sample t-code">F7K2QD</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="icons">
+    <div class="section-head">
+      <h2>Icons</h2>
+      <p>Phosphor, regular weight, one family everywhere. Regular is the floor: thin and light weights disappear below 24px. Sizes: 20 in rows and text, 24 in headers, 28 for empty-state halos. Never mix in Cupertino or Material glyphs.</p>
+    </div>
+    <div class="icon-grid">
+      <div class="icon-cell"><i class="ph ph-house"></i><small>house</small></div>
+      <div class="icon-cell"><i class="ph ph-arrows-clockwise"></i><small>arrows-clockwise</small></div>
+      <div class="icon-cell"><i class="ph ph-pause"></i><small>pause</small></div>
+      <div class="icon-cell"><i class="ph ph-play"></i><small>play</small></div>
+      <div class="icon-cell"><i class="ph ph-gear-six"></i><small>gear-six</small></div>
+      <div class="icon-cell"><i class="ph ph-plus"></i><small>plus</small></div>
+      <div class="icon-cell"><i class="ph ph-file-pdf"></i><small>file-pdf</small></div>
+      <div class="icon-cell"><i class="ph ph-upload-simple"></i><small>upload-simple</small></div>
+      <div class="icon-cell"><i class="ph ph-devices"></i><small>devices</small></div>
+      <div class="icon-cell"><i class="ph ph-folder-simple"></i><small>folder-simple</small></div>
+      <div class="icon-cell"><i class="ph ph-trash"></i><small>trash</small></div>
+      <div class="icon-cell"><i class="ph ph-caret-right"></i><small>caret-right</small></div>
+      <div class="icon-cell"><i class="ph ph-user-circle"></i><small>user-circle</small></div>
+      <div class="icon-cell"><i class="ph ph-sign-out"></i><small>sign-out</small></div>
+      <div class="icon-cell"><i class="ph ph-lock-key"></i><small>lock-key</small></div>
+      <div class="icon-cell"><i class="ph ph-envelope-simple"></i><small>envelope-simple</small></div>
+      <div class="icon-cell"><i class="ph ph-magnifying-glass"></i><small>magnifying-glass</small></div>
+      <div class="icon-cell"><i class="ph ph-check"></i><small>check</small></div>
+      <div class="icon-cell"><i class="ph ph-x"></i><small>x</small></div>
+      <div class="icon-cell"><i class="ph ph-warning-circle"></i><small>warning-circle</small></div>
+    </div>
+  </section>
+
+  <section class="section" id="shape">
+    <div class="section-head">
+      <h2>Shape and depth</h2>
+      <p>Tight corners (6 to 20) with hairline borders; only chips keep a full pill. Floating layers (dialogs, sheets, the tab bar) carry a shadow. The signature under-edge makes a card read as a sheet of paper on a pile.</p>
+    </div>
+    <div class="radius-grid">
+      <div class="radius-cell"><div class="radius-box" style="border-radius: 6px"></div><small>6 · tags</small></div>
+      <div class="radius-cell"><div class="radius-box" style="border-radius: 10px"></div><small>10 · tiles</small></div>
+      <div class="radius-cell"><div class="radius-box" style="border-radius: 12px"></div><small>12 · fields, buttons</small></div>
+      <div class="radius-cell"><div class="radius-box" style="border-radius: 16px"></div><small>16 · cards</small></div>
+      <div class="radius-cell"><div class="radius-box" style="border-radius: 20px"></div><small>20 · dialogs</small></div>
+      <div class="radius-cell"><div class="radius-box" style="border-radius: 999px"></div><small>pill · chips</small></div>
+    </div>
+    <div class="stack-sheets">
+      <div class="sheet-back"></div>
+      <div class="sheet-front"><i class="ph ph-file-pdf"></i> tax-2025.pdf</div>
+    </div>
+  </section>
+
+  <section class="section" id="space">
+    <div class="section-head">
+      <h2>Space and density</h2>
+      <p>A 4pt grid. Layout adapts by density, never by identity: touch targets on Android, tighter pointer rows on Windows and web.</p>
+    </div>
+    <div class="spacing-scale">
+      <div class="spacing-step"><div class="bar" style="width: 4px; height: 4px"></div><small>4</small></div>
+      <div class="spacing-step"><div class="bar" style="width: 8px; height: 8px"></div><small>8</small></div>
+      <div class="spacing-step"><div class="bar" style="width: 12px; height: 12px"></div><small>12</small></div>
+      <div class="spacing-step"><div class="bar" style="width: 16px; height: 16px"></div><small>16</small></div>
+      <div class="spacing-step"><div class="bar" style="width: 24px; height: 24px"></div><small>24</small></div>
+      <div class="spacing-step"><div class="bar" style="width: 32px; height: 32px"></div><small>32</small></div>
+      <div class="spacing-step"><div class="bar" style="width: 48px; height: 48px"></div><small>48</small></div>
+    </div>
+    <div class="subhead" style="margin-top: 28px">Density per platform</div>
+    <div class="density-grid">
+      <div class="density-card">
+        <h3>Touch · Android</h3>
+        <p>Rows 64, controls 48, screen padding 20. Thumb-first, actions at the bottom.</p>
+        <div class="demo">
+          <div class="row" style="--row-h: 64px"><div class="tile"><i class="ph ph-file-pdf"></i></div><div class="row-main"><div class="row-title"><span class="name">tax-2025.pdf</span></div><div class="row-sub">Today, 14:32</div></div><div class="row-trail">240.3 KB</div></div>
+        </div>
+      </div>
+      <div class="density-card">
+        <h3>Pointer · Windows and web</h3>
+        <p>Rows 48, controls 36, screen padding 24. Hover states earn their keep.</p>
+        <div class="demo">
+          <div class="row" style="--row-h: 48px"><div class="tile" style="width: 34px; height: 34px; font-size: 17px"><i class="ph ph-file-pdf"></i></div><div class="row-main"><div class="row-title"><span class="name">tax-2025.pdf</span></div><div class="row-sub">Today, 14:32</div></div><div class="row-trail">240.3 KB</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="components">
+    <div class="section-head">
+      <h2>Components</h2>
+      <p>Every control is a standard one the user already knows, drawn in the new material. Blue is spent on the primary action, the active state and live status; everything else is ink on paper.</p>
+    </div>
+
+    <div class="subhead">Buttons</div>
+    <div class="specimen">
+      <button class="btn btn--primary"><i class="ph ph-upload-simple"></i> Upload PDF</button>
+      <button class="btn btn--secondary">Cancel</button>
+      <button class="btn btn--ghost">Pair device</button>
+      <button class="btn btn--danger">Delete</button>
+      <button class="btn btn--disabled">Login</button>
+      <button class="btn btn--primary btn--compact">Approve</button>
+      <button class="btn btn--secondary btn--compact">Revoke</button>
+    </div>
+
+    <div class="subhead">Fields</div>
+    <div class="specimen specimen--column" style="max-width: 420px">
+      <div class="field"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
+      <div class="field"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
+      <div class="field field--code"><input placeholder="Pairing code" value="F7K2QD"></div>
+      <div class="field field--error"><i class="ph ph-warning-circle"></i><input placeholder="Pairing code" value="XXXXXX"></div>
+      <p class="helper-error">Invalid pairing code</p>
+      <div class="field field--pill"><i class="ph ph-magnifying-glass"></i><input placeholder="Search files"></div>
+    </div>
+
+    <div class="subhead">Chips</div>
+    <div class="specimen">
+      <div class="chips">
+        <span class="chip chip--solid"><i class="ph ph-smiley"></i>All files</span>
+        <span class="chip"><i class="ph ph-devices"></i>Devices</span>
+        <span class="chip"><i class="ph ph-folder-simple"></i>Folders</span>
+        <span class="chip chip--active"><i class="ph ph-check"></i>Synced</span>
+      </div>
+      <span class="chip chip--status chip--approved">Approved</span>
+      <span class="chip chip--status chip--pending">Pending</span>
+      <span class="chip chip--status chip--revoked">Revoked</span>
+    </div>
+
+    <div class="subhead">Rows</div>
+    <div class="specimen specimen--paper" style="max-width: 480px; flex-direction: column; align-items: stretch; gap: 0">
+      <div class="row">
+        <div class="tile"><i class="ph ph-file-pdf"></i></div>
+        <div class="row-main">
+          <div class="row-title"><span class="name">contract-final.pdf</span></div>
+          <div class="row-sub">Last modified 12/15/2025</div>
+        </div>
+        <div class="row-trail">1.2 MB</div>
+      </div>
+      <div class="row">
+        <div class="tile"><i class="ph ph-file-pdf"></i></div>
+        <div class="row-main">
+          <div class="row-title"><span class="name">tax-2025.pdf</span></div>
+          <div class="row-sub">Last modified today, 14:32</div>
+        </div>
+        <div class="row-trail">240.3 KB</div>
+      </div>
+      <div class="row">
+        <div class="tile tile--blue"><i class="ph ph-devices"></i></div>
+        <div class="row-main">
+          <div class="row-title"><span class="name">Pixel 8</span><span class="chip chip--status chip--pending">Pending</span></div>
+          <div class="row-sub">Android · code F7K2QD</div>
+        </div>
+        <button class="btn btn--primary btn--compact">Approve</button>
+      </div>
+    </div>
+
+    <div class="subhead">Progress, banner, feedback</div>
+    <div class="specimen specimen--column" style="max-width: 480px">
+      <div class="progress-card">
+        <p class="progress-name">project-brief.pdf</p>
+        <div class="progress-row"><div class="progress"><i style="width: 42%"></i></div><span class="progress-pct">42%</span></div>
+      </div>
+      <div class="progress-card">
+        <p class="progress-name">invoice-042.pdf</p>
+        <div class="progress-row"><div class="progress"><i style="width: 100%; background: var(--success)"></i></div><span class="progress-pct" style="color: var(--success)">✓ done</span></div>
+      </div>
+      <div class="banner">
+        <i class="ph ph-devices"></i>
+        <div class="banner-main">
+          <div class="banner-title">Pixel 8 wants to pair</div>
+          <div class="banner-sub">Android · code F7K2QD</div>
+        </div>
+        <button class="btn btn--primary btn--compact">Review</button>
+      </div>
+      <div class="snackbar"><i class="ph ph-check"></i> Synced successfully</div>
+      <div class="snackbar snackbar--error"><i class="ph ph-warning-circle"></i> Sync failed: connection refused</div>
+    </div>
+
+    <div class="subhead">Overlays</div>
+    <div class="specimen" style="align-items: stretch; gap: 24px">
+      <div class="dialog" style="max-width: 340px; box-shadow: none">
+        <h3 class="dialog-title">Delete File?</h3>
+        <p class="dialog-body">Delete "contract-final.pdf"? This cannot be undone.</p>
+        <div class="dialog-actions">
+          <button class="btn btn--ghost">Cancel</button>
+          <button class="btn btn--danger">Delete</button>
+        </div>
+      </div>
+      <div class="sheet" style="max-width: 340px; box-shadow: none; border-radius: 32px; border: 1px solid var(--hairline)">
+        <div class="sheet-handle"></div>
+        <div class="sheet-item"><i class="ph ph-arrow-square-out"></i> Open</div>
+        <div class="sheet-item sheet-item--danger"><i class="ph ph-trash"></i> Delete</div>
+      </div>
+    </div>
+
+    <div class="subhead">Empty state</div>
+    <div class="specimen" style="max-width: 480px">
+      <div class="empty" style="width: 100%">
+        <div class="halo"><i class="ph ph-books"></i></div>
+        <div class="title">No PDF files yet</div>
+        <div class="sub">Upload a PDF from this device, or let one of your paired devices bring it over.</div>
+        <button class="btn btn--primary"><i class="ph ph-upload-simple"></i> Upload PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nav">
+    <div class="section-head">
+      <h2>Navigation</h2>
+      <p>Mobile keeps a floating icon-only tab bar with the active destination filled blue, and Settings on its own background, set apart from the content destinations. Desktop and web switch to a top app bar with inline destinations, same items, pointer density.</p>
+    </div>
+    <div class="specimen specimen--column">
+      <div class="appbar-sample">
+        <span class="title">Synce</span>
+        <button class="icon-btn"><i class="ph ph-pause"></i></button>
+        <button class="icon-btn"><i class="ph ph-gear-six"></i></button>
+      </div>
+      <div style="height: 1px; background: var(--hairline)"></div>
+      <div class="appbar-sample">
+        <button class="icon-btn"><i class="ph ph-arrow-left"></i></button>
+        <span class="title" style="font-size: 18px">Devices</span>
+        <button class="icon-btn"><i class="ph ph-plus"></i></button>
+      </div>
+    </div>
+    <div class="specimen" style="justify-content: center">
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab tab--active"><i class="ph ph-house"></i></span>
+        <span class="tab"><i class="ph ph-devices"></i></span>
+        <span class="tab"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="signature">
+    <div class="section-head">
+      <h2>Signature</h2>
+      <p>Two moves make Synce recognizable with all content removed: the under-sheet edge (every card rests on the next sheet, like a pile of paper) and the blue thread (a single saturated line that marks whatever is live: sync running, a device waiting, the current folder).</p>
+    </div>
+    <div class="do-dont">
+      <div><strong>Do</strong>Keep blue for state and action. Paper for everything at rest.</div>
+      <div><strong>Do</strong>Let lists breathe: 64px rows on touch, 48px on pointer.</div>
+      <div><strong>Don't</strong>Add a second accent, gradients, or glass. Ink, paper, blue.</div>
+      <div><strong>Don't</strong>Use status dots or emoji as icons. Phosphor, one weight.</div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'theme.dart';
-import 'home_page.dart';
-import 'pages/login_page.dart';
 import 'logic/auth_provider.dart';
+import 'logic/control_providers.dart';
+import 'pages/login_page.dart';
+import 'shell/app_shell.dart';
+import 'theme.dart';
 
 void main() {
   runApp(ProviderScope(child: const SynceApp()));
@@ -15,21 +16,24 @@ class SynceApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
+    final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp(
       title: 'Synce',
-      theme: DesignSystem.lightTheme,
-      darkTheme: DesignSystem.darkTheme,
-      themeMode: ThemeMode.system,
-      builder: (context, child) {
-        return MediaQuery(
-          data: MediaQuery.of(context).copyWith(textScaleFactor: 0.8),
-          child: child!,
-        );
-      },
+      theme: SynceTheme.light(),
+      darkTheme: SynceTheme.dark(),
+      themeMode: themeMode,
       home: authState.when(
-        data: (isAuthenticated) => isAuthenticated ? const HomePage() : const LoginPage(),
-        loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+        data: (isAuthenticated) => isAuthenticated ? const AppShell() : const LoginPage(),
+        loading: () => Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(strokeWidth: 2, color: SyncePalette.light.blue),
+            ),
+          ),
+        ),
         error: (err, stack) => const LoginPage(),
       ),
       debugShowCheckedModeBanner: false,
