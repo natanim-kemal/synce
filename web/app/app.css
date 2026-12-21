@@ -49,6 +49,24 @@ a.tab,
   color: rgba(255, 255, 255, 0.45);
 }
 
+.pull-indicator {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--muted);
+  flex: none;
+}
+
+.pull-indicator i {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.pull-indicator i.is-ready {
+  color: var(--blue);
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
