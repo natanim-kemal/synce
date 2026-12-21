@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Headers,
+  Patch,
   Post,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -27,5 +28,26 @@ export class AgentController {
       throw new UnauthorizedException();
     }
     return this.devices.me(token);
+  }
+
+  @Patch('me')
+  updateMe(
+    @Headers('authorization') authorization: string | undefined,
+    @Body() body: { engineDeviceId?: string; engineVersion?: string },
+  ) {
+    const token = (authorization || '').replace(/^Bearer\s+/i, '');
+    if (!token) {
+      throw new UnauthorizedException();
+    }
+    return this.devices.updateEngine(token, body || {});
+  }
+
+  @Get('devices')
+  peers(@Headers('authorization') authorization?: string) {
+    const token = (authorization || '').replace(/^Bearer\s+/i, '');
+    if (!token) {
+      throw new UnauthorizedException();
+    }
+    return this.devices.listPeers(token);
   }
 }
