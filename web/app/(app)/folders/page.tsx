@@ -100,12 +100,14 @@ export default function FoldersPage() {
           </button>
         </div>
         {error ? <div className="muted small" style={{ padding: '8px 0' }}>{error}</div> : null}
-        <div className="dhead dhead--folders">
-          <span>Folder</span>
-          <span>Created</span>
-          <span>Folder ID</span>
-          <span />
-        </div>
+        {folders && folders.length > 0 ? (
+          <div className="dhead dhead--folders">
+            <span>Folder</span>
+            <span>Created</span>
+            <span>Folder ID</span>
+            <span />
+          </div>
+        ) : null}
         <div className="grow">
           {list}
           {folders && folders.length > 0
@@ -132,7 +134,7 @@ export default function FoldersPage() {
             : null}
         </div>
         <div className="app-foot">
-          <span>{count} folders · every approved device syncs all folders.</span>
+          <span>{count} {count === 1 ? 'folder' : 'folders'} · every approved device syncs all folders.</span>
           <span />
         </div>
       </div>
