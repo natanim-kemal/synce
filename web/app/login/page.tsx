@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useState } from 'react';
 import { AuthCover } from '@/components/auth-cover';
-import { Field, Icon } from '@/components/ui';
+import { Field, GoogleIcon } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 
 export default function LoginPage() {
@@ -39,7 +39,7 @@ export default function LoginPage() {
         className="btn btn--google"
         onClick={() => setError('Google sign-in is not available yet. Use email and password.')}
       >
-        <Icon name="google-logo" /> Continue with Google
+        <GoogleIcon /> Continue with Google
       </button>
       <div className="cover-or">or with email</div>
       <Field dark icon="envelope-simple" placeholder="Email" value={email} onChange={setEmail} />
