@@ -74,7 +74,7 @@ class DevicesPage extends ConsumerWidget {
                     icon: Ph.plus, compact: true, onPressed: () => showPairDeviceDialog(context, ref)),
               ]),
             ),
-            _DeviceTableHeader(),
+            if (devices.valueOrNull?.isNotEmpty ?? false) _DeviceTableHeader(),
             Expanded(child: content),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 18),
