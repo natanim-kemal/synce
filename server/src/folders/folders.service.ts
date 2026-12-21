@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { DevicesService } from '../devices/devices.service';
+import { AgentGatewayService } from '../gateway/agent-gateway.service';
 import { PrismaService } from '../prisma/prisma.service';
 
 const publicFolderSelect = {
@@ -14,6 +15,7 @@ export class FoldersService {
     constructor(
         private prisma: PrismaService,
         private devices: DevicesService,
+        private gateway: AgentGatewayService,
     ) { }
 
     async create(userId: string, rawName: string) {
@@ -22,10 +24,12 @@ export class FoldersService {
             throw new BadRequestException('name is required and must be at most 64 characters');
         }
         try {
-            return await this.prisma.folder.create({
+            const folder = await this.prisma.folder.create({
                 data: { userId, name },
                 select: publicFolderSelect,
             });
+            await this.gateway.notifyFolders(userId);
+            return folder;
         } catch (error) {
             if ((error as { code?: string })?.code === 'P2002') {
                 throw new ConflictException('Folder already exists');
@@ -49,6 +53,7 @@ export class FoldersService {
         if (result.count === 0) {
             throw new NotFoundException('Folder not found');
         }
+        await this.gateway.notifyFolders(userId);
         return { id: folderId, deleted: true };
     }
 
