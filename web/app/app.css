@@ -355,9 +355,13 @@ a.tab,
   cursor: pointer;
 }
 
+.page-title {
+  min-height: 40px;
+}
+
 .segmented button.is-active {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--blue);
+  color: #fff;
 }
 
 .mobile-only {
