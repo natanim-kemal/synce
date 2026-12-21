@@ -95,7 +95,7 @@ export default function SettingsPage() {
         <div className="row-title">
           <span className="name">Version</span>
         </div>
-        <div className="row-sub">1.0.0</div>
+        <div className="row-sub">0.1.3</div>
       </div>
     </div>
   );
