@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 describe('DevicesService', () => {
   let service: DevicesService;
   let prisma: any;
+  let gateway: any;
 
   beforeEach(() => {
     prisma = {
@@ -16,7 +17,8 @@ describe('DevicesService', () => {
         updateMany: jest.fn(),
       },
     };
-    service = new DevicesService(prisma as PrismaService);
+    gateway = { notifyDevices: jest.fn(), disconnectDevice: jest.fn() };
+    service = new DevicesService(prisma as PrismaService, gateway);
   });
 
   it('enrolls a pending device and stores only a hash of the token', async () => {
@@ -52,6 +54,7 @@ describe('DevicesService', () => {
       where: { id: 'd1' },
       data: expect.objectContaining({ userId: 'u1', status: 'APPROVED', pairingCode: null }),
     }));
+    expect(gateway.notifyDevices).toHaveBeenCalledWith('u1');
   });
 
   it('rejects a wrong pairing code', async () => {
