@@ -115,12 +115,14 @@ export default function DevicesPage() {
           </button>
         </div>
         {error ? <div className="muted small" style={{ padding: '8px 0' }}>{error}</div> : null}
-        <div className="dhead dhead--devices">
-          <span>Device</span>
-          <span>Status</span>
-          <span>Last seen</span>
-          <span />
-        </div>
+        {devices && devices.length > 0 ? (
+          <div className="dhead dhead--devices">
+            <span>Device</span>
+            <span>Status</span>
+            <span>Last seen</span>
+            <span />
+          </div>
+        ) : null}
         <div className="grow">
           {list}
           {devices && devices.length > 0
