@@ -14,6 +14,7 @@ class RegisterPage extends ConsumerStatefulWidget {
 class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  String? _passwordError;
 
   @override
   void dispose() {
@@ -22,7 +23,21 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     super.dispose();
   }
 
+  static String? _passwordProblem(String password) {
+    final problems = <String>[];
+    if (password.length < 10) problems.add('at least 10 characters');
+    if (!RegExp(r'[a-z]').hasMatch(password)) problems.add('a lowercase letter');
+    if (!RegExp(r'[A-Z]').hasMatch(password)) problems.add('an uppercase letter');
+    if (!RegExp(r'\d').hasMatch(password)) problems.add('a number');
+    if (!RegExp(r'[^A-Za-z0-9]').hasMatch(password)) problems.add('a symbol');
+    if (problems.isEmpty) return null;
+    return 'Password needs ${problems.join(', ')}.';
+  }
+
   Future<void> _register() async {
+    final problem = _passwordProblem(_passwordController.text);
+    setState(() => _passwordError = problem);
+    if (problem != null) return;
     try {
       await ref.read(authProvider.notifier).register(_emailController.text.trim(), _passwordController.text);
       if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
@@ -40,6 +55,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         submitLabel: 'Create account',
         busy: authState.isLoading,
         error: authState.hasError ? _message(authState.error) : null,
+        passwordError: _passwordError,
+        passwordHelper: '10+ characters with upper, lower, number and symbol.',
         onSubmit: _register,
         onGoogle: () => _notAvailable(context),
         footer: AuthFooterLink(
