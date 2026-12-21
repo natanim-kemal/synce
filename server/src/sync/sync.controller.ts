@@ -1,11 +1,32 @@
-import { Controller, Get, Query, UseGuards, Request, BadRequestException } from '@nestjs/common';
+import { Controller, Get, Post, Query, UseGuards, Request, BadRequestException } from '@nestjs/common';
 import { SyncService } from './sync.service';
 import { AuthGuard } from '@nestjs/passport';
+import { SyncState } from '@prisma/client';
 
 @Controller('sync')
 @UseGuards(AuthGuard('jwt'))
 export class SyncController {
     constructor(private readonly syncService: SyncService) { }
+
+    @Get('state')
+    getState(@Request() req) {
+        return this.syncService.getState(req.user.userId);
+    }
+
+    @Post('start')
+    start(@Request() req) {
+        return this.syncService.setState(req.user.userId, SyncState.RUNNING);
+    }
+
+    @Post('resume')
+    resume(@Request() req) {
+        return this.syncService.setState(req.user.userId, SyncState.RUNNING);
+    }
+
+    @Post('pause')
+    pause(@Request() req) {
+        return this.syncService.setState(req.user.userId, SyncState.PAUSED);
+    }
 
     @Get('changes')
     getChanges(
