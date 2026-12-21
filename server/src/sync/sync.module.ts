@@ -1,12 +1,13 @@
 import { Module } from '@nestjs/common';
 import { SyncService } from './sync.service';
 import { SyncController } from './sync.controller';
+import { AgentStateController } from './agent-state.controller';
 import { PrismaModule } from '../prisma/prisma.module';
-import { AuthModule } from '../auth/auth.module'; // Added for AuthGuard dependency if needed? No, AuthGuard relies on passport strategy.
+import { DevicesModule } from '../devices/devices.module';
 
 @Module({
-  imports: [PrismaModule],
-  controllers: [SyncController],
+  imports: [PrismaModule, DevicesModule],
+  controllers: [AgentStateController, SyncController],
   providers: [SyncService],
 })
 export class SyncModule { }
