@@ -136,9 +136,51 @@ export class DevicesService {
             platform: device.platform,
             status: device.status,
             userId: device.userId,
+            engineDeviceId: device.engineDeviceId,
             engineVersion: device.engineVersion,
             lastSeenAt: seenAt,
         };
+    }
+
+    async updateEngine(token: string, input: { engineDeviceId?: string; engineVersion?: string }) {
+        const device = await this.authenticate(token);
+        const data: { engineDeviceId?: string; engineVersion?: string } = {};
+        if (input.engineDeviceId !== undefined) {
+            const id = typeof input.engineDeviceId === 'string' ? input.engineDeviceId.trim() : '';
+            if (!id || id.length > 128) {
+                throw new BadRequestException('engineDeviceId must be 1-128 characters');
+            }
+            data.engineDeviceId = id;
+        }
+        if (input.engineVersion !== undefined) {
+            const version = typeof input.engineVersion === 'string' ? input.engineVersion.trim() : '';
+            if (!version || version.length > 64) {
+                throw new BadRequestException('engineVersion must be 1-64 characters');
+            }
+            data.engineVersion = version;
+        }
+        if (Object.keys(data).length === 0) {
+            throw new BadRequestException('engineDeviceId or engineVersion is required');
+        }
+        return this.prisma.device.update({
+            where: { id: device.id },
+            data,
+            select: { id: true, engineDeviceId: true, engineVersion: true },
+        });
+    }
+
+    async listPeers(token: string) {
+        const device = await this.authenticateApproved(token);
+        return this.prisma.device.findMany({
+            where: {
+                userId: device.userId,
+                status: 'APPROVED',
+                engineDeviceId: { not: null },
+                id: { not: device.id },
+            },
+            select: { id: true, name: true, platform: true, engineDeviceId: true, engineVersion: true },
+            orderBy: { name: 'asc' },
+        });
     }
 
     async list(userId: string) {
