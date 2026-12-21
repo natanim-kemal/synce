@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synce · Devices, Folders, Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="system.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="wordmark">Synce</span>
+  <nav>
+    <a href="index.html">Screens v1</a>
+    <a href="system.html">Design system</a>
+    <a href="home.html">Home</a>
+    <a href="screens.html">Screens v2</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button class="seg is-active" data-theme-set="light">Light</button>
+    <button class="seg" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+
+<div class="board-head">
+  <h1>Devices, Folders, Settings, Auth</h1>
+  <p>The rest of the app on the v2 system: control-plane screens, the sign-in flow, and their web layouts.</p>
+</div>
+
+<main class="board">
+
+  <!-- Devices -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="page-title">
+          <h2>Devices</h2>
+          <button class="icon-btn"><i class="ph ph-plus"></i></button>
+        </div>
+        <div class="page-meta">2 devices · 1 waiting for approval</div>
+      </div>
+      <div class="screen-body">
+        <div class="list list--scroll">
+          <div class="row">
+            <div class="tile tile--blue"><i class="ph ph-phone"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Pixel 8</span><span class="chip chip--status chip--pending">Pending</span></div>
+              <div class="row-sub">Android · pairing code F7K2QD</div>
+            </div>
+            <div class="pending-actions"><button class="btn btn--primary btn--compact">Approve</button></div>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-desktop"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">DESKTOP-7F3K</span><span class="chip chip--status chip--approved">Approved</span></div>
+              <div class="row-sub">Windows · engine 1.27.2 · seen 2 min ago</div>
+            </div>
+            <button class="btn btn--danger btn--compact">Revoke</button>
+          </div>
+          <div class="row" style="opacity: .6">
+            <div class="tile"><i class="ph ph-desktop"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">old-laptop</span><span class="chip chip--status chip--revoked">Revoked</span></div>
+              <div class="row-sub">Windows · revoked 12/18/2025</div>
+            </div>
+            <button class="icon-btn"><i class="ph ph-trash"></i></button>
+          </div>
+        </div>
+        <div style="padding: 8px 0 18px; color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px">
+          <i class="ph ph-info" style="font-size: 16px"></i>
+          Devices join by pairing code, approved here.
+        </div>
+      </div>
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab"><i class="ph ph-house"></i></span>
+        <span class="tab tab--active"><i class="ph ph-devices"></i></span>
+        <span class="tab"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+    </div>
+    <div class="caption"><strong>Devices</strong><span>GET /sync/devices · POST /:id/pair · DELETE /:id</span></div>
+  </div>
+
+  <!-- Pair device dialog -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="page-title"><h2>Devices</h2><button class="icon-btn"><i class="ph ph-plus"></i></button></div>
+        <div class="page-meta">2 devices · 1 waiting for approval</div>
+      </div>
+      <div class="screen-body">
+        <div class="list">
+          <div class="row">
+            <div class="tile"><i class="ph ph-desktop"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">DESKTOP-7F3K</span><span class="chip chip--status chip--approved">Approved</span></div>
+              <div class="row-sub">Windows · engine 1.27.2</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="tile tile--blue"><i class="ph ph-phone"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Pixel 8</span><span class="chip chip--status chip--pending">Pending</span></div>
+              <div class="row-sub">Android · pairing code F7K2QD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab"><i class="ph ph-house"></i></span>
+        <span class="tab tab--active"><i class="ph ph-devices"></i></span>
+        <span class="tab"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+      <div class="scrim">
+        <div class="dialog">
+          <h3 class="dialog-title">Pair device</h3>
+          <p class="dialog-body">Enter the code shown by the Synce agent on the device you want to connect.</p>
+          <div class="field field--code" style="margin-top: 16px"><input placeholder="Pairing code" value="F7K2QD"></div>
+          <p class="helper-error" style="margin-top: 8px">Invalid pairing code</p>
+          <div class="dialog-actions">
+            <button class="btn btn--ghost">Cancel</button>
+            <button class="btn btn--primary">Pair</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Pair device · dialog</strong><span>POST /sync/devices/pair</span></div>
+  </div>
+
+  <!-- Folders -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="page-title">
+          <h2>Folders</h2>
+          <button class="icon-btn"><i class="ph ph-plus"></i></button>
+        </div>
+        <div class="page-meta">3 folders · synced to 2 devices</div>
+      </div>
+      <div class="screen-body">
+        <div class="list list--scroll">
+          <div class="row">
+            <div class="tile"><i class="ph ph-folder-simple"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Tax documents</span></div>
+              <div class="row-sub">Created 12/01/2025 · id 3f9a2c</div>
+            </div>
+            <button class="icon-btn"><i class="ph ph-trash"></i></button>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-folder-simple"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Contracts</span></div>
+              <div class="row-sub">Created 11/14/2025 · id 8be114</div>
+            </div>
+            <button class="icon-btn"><i class="ph ph-trash"></i></button>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-folder-simple"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Scans</span></div>
+              <div class="row-sub">Created 10/30/2025 · id c02d77</div>
+            </div>
+            <button class="icon-btn"><i class="ph ph-trash"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab"><i class="ph ph-house"></i></span>
+        <span class="tab"><i class="ph ph-devices"></i></span>
+        <span class="tab tab--active"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+    </div>
+    <div class="caption"><strong>Folders</strong><span>GET · POST · DELETE /sync/folders</span></div>
+  </div>
+
+  <!-- New folder dialog -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="page-title"><h2>Folders</h2><button class="icon-btn"><i class="ph ph-plus"></i></button></div>
+        <div class="page-meta">3 folders · synced to 2 devices</div>
+      </div>
+      <div class="screen-body">
+        <div class="list">
+          <div class="row">
+            <div class="tile"><i class="ph ph-folder-simple"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Tax documents</span></div>
+              <div class="row-sub">Created 12/01/2025 · id 3f9a2c</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab"><i class="ph ph-house"></i></span>
+        <span class="tab"><i class="ph ph-devices"></i></span>
+        <span class="tab tab--active"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+      <div class="scrim">
+        <div class="dialog">
+          <h3 class="dialog-title">New folder</h3>
+          <p class="dialog-body">Folders sync to every approved device. Name it like a drawer you would keep.</p>
+          <div class="field" style="margin-top: 16px"><input placeholder="Folder name" value="Tax documents"></div>
+          <div class="dialog-actions">
+            <button class="btn btn--ghost">Cancel</button>
+            <button class="btn btn--primary">Create</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>New folder · dialog</strong><span>POST /sync/folders</span></div>
+  </div>
+
+  <!-- Settings -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="page-title"><h2>Settings</h2></div>
+        <div class="account-head">
+          <div class="avatar-lg"><i class="ph ph-user-circle"></i></div>
+          <div>
+            <div class="account-name">user@example.com</div>
+            <div class="account-sub">Signed in · 2 devices</div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-body" style="overflow: hidden">
+        <div class="section-label">Sync</div>
+        <div class="settings-card">
+          <div class="row">
+            <div class="tile tile--blue"><i class="ph ph-arrows-clockwise"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Sync engine</span></div>
+              <div class="row-sub">Running · synced 2 minutes ago</div>
+            </div>
+            <button class="btn btn--secondary btn--compact">Pause</button>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-devices"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Devices</span></div>
+              <div class="row-sub">2 devices · 1 waiting</div>
+            </div>
+            <i class="ph ph-caret-right row-chevron"></i>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-folder-simple"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Folders</span></div>
+              <div class="row-sub">3 folders</div>
+            </div>
+            <i class="ph ph-caret-right row-chevron"></i>
+          </div>
+        </div>
+        <div class="section-label">Appearance</div>
+        <div class="settings-card">
+          <div class="row">
+            <div class="tile"><i class="ph ph-sun-horizon"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Theme</span></div>
+            </div>
+            <div class="theme-options">
+              <span class="seg is-active">System</span>
+              <span class="seg">Light</span>
+              <span class="seg">Dark</span>
+            </div>
+          </div>
+        </div>
+        <div class="section-label">About</div>
+        <div class="settings-card">
+          <div class="row">
+            <div class="tile"><i class="ph ph-info"></i></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Version</span></div>
+              <div class="row-sub">1.0.0</div>
+            </div>
+          </div>
+        </div>
+        <div class="signout">
+          <button class="btn btn--danger"><i class="ph ph-sign-out"></i> Sign out</button>
+        </div>
+      </div>
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab"><i class="ph ph-house"></i></span><span class="tab"><i class="ph ph-devices"></i></span><span class="tab"><i class="ph ph-folder-simple"></i></span><span class="tab tab--active"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+    </div>
+    <div class="caption"><strong>Settings</strong><span>sync state · devices · folders · theme · account</span></div>
+  </div>
+
+  <!-- Login -->
+  <div class="frame-wrap">
+    <div class="phone phone--cover">
+      <div class="cover">
+        <div class="cover-collage" aria-hidden="true">
+          <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
+        </div>
+        <div class="cover-shade"></div>
+        <div class="cover-content">
+          <div class="cover-mark"><img src="icon.png" alt="Synce"></div>
+          <div class="cover-brand">Synce</div>
+          <h2 class="cover-title">Every paper, on every device.</h2>
+          <button class="btn btn--google"><i class="ph ph-google-logo"></i> Continue with Google</button>
+          <div class="cover-or">or with email</div>
+          <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
+          <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
+          <button class="btn btn--primary btn--block">Log in</button>
+          <div class="cover-foot">New here? <a href="#">Create an account</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Login</strong><span>Google OAuth · email + password</span></div>
+  </div>
+
+  <!-- Register -->
+  <div class="frame-wrap">
+    <div class="phone phone--cover">
+      <div class="cover">
+        <div class="cover-collage" aria-hidden="true">
+          <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
+        </div>
+        <div class="cover-shade"></div>
+        <div class="cover-content">
+          <div class="cover-mark"><img src="icon.png" alt="Synce"></div>
+          <div class="cover-brand">Synce</div>
+          <h2 class="cover-title">Start with one paper. Keep them all.</h2>
+          <button class="btn btn--google"><i class="ph ph-google-logo"></i> Sign up with Google</button>
+          <div class="cover-or">or with email</div>
+          <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
+          <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
+          <button class="btn btn--primary btn--block">Create account</button>
+          <div class="cover-foot">Already have an account? <a href="#">Log in</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Create account</strong><span>Google OAuth · email + password</span></div>
+  </div>
+
+  <div style="width: 100%; display: flex; align-items: baseline; gap: 16px; padding-top: 8px">
+    <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Web</h2>
+    <p style="margin: 0; color: var(--muted); font-size: 13px">The same screens at desktop width, pointer density.</p>
+  </div>
+
+  <!-- Web · Devices -->
+  <div class="frame-wrap" style="width: 100%">
+    <div class="desktop">
+      <div class="home-head">
+        <span class="home-title" style="flex: none">Synce</span>
+        <nav class="nav-inline">
+          <a href="#">Library</a>
+          <a class="is-active" href="#">Devices</a>
+          <a href="#">Folders</a>
+          <a href="#">Settings</a>
+        </nav>
+        <div class="sync-actions">
+          <button class="icon-btn"><i class="ph ph-pause"></i></button>
+          <button class="icon-btn"><i class="ph ph-gear-six"></i></button>
+          <button class="btn btn--primary btn--compact"><i class="ph ph-upload-simple"></i> Upload</button>
+        </div>
+      </div>
+      <div class="thread"></div>
+      <div class="sync-meta"><span>Synced 2 minutes ago</span><span class="mono">2 devices · 1 waiting</span></div>
+      <div class="screen-body">
+        <div class="dpage-head">
+          <h3>Devices</h3>
+          <button class="btn btn--primary btn--compact"><i class="ph ph-plus"></i> Pair device</button>
+        </div>
+        <div class="dhead dhead--devices"><span>Device</span><span>Status</span><span>Last seen</span><span></span></div>
+        <div class="drow drow--devices">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-phone"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">Pixel 8</span></div><div class="row-sub">Android · pairing code F7K2QD</div></div>
+          </div>
+          <span class="chip chip--status chip--pending">Pending</span>
+          <span class="dcell">just now</span>
+          <div class="dcell--action"><button class="btn btn--primary btn--compact">Approve</button></div>
+        </div>
+        <div class="drow drow--devices">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-desktop"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">DESKTOP-7F3K</span></div><div class="row-sub">Windows · engine 1.27.2</div></div>
+          </div>
+          <span class="chip chip--status chip--approved">Approved</span>
+          <span class="dcell">2 min ago</span>
+          <div class="dcell--action"><button class="btn btn--danger btn--compact">Revoke</button></div>
+        </div>
+        <div class="drow drow--devices" style="opacity: .6">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-desktop"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">old-laptop</span></div><div class="row-sub">Windows</div></div>
+          </div>
+          <span class="chip chip--status chip--revoked">Revoked</span>
+          <span class="dcell">12/18/2025</span>
+          <div class="dcell--action"><button class="icon-btn"><i class="ph ph-trash"></i></button></div>
+        </div>
+      </div>
+      <div class="desktop-foot"><span>Devices join by pairing code, approved here.</span><span>Pairing codes expire.</span></div>
+    </div>
+    <div class="caption"><strong>Web · Devices</strong><span>/sync/devices</span></div>
+  </div>
+
+  <!-- Web · Folders -->
+  <div class="frame-wrap" style="width: 100%">
+    <div class="desktop">
+      <div class="home-head">
+        <span class="home-title" style="flex: none">Synce</span>
+        <nav class="nav-inline">
+          <a href="#">Library</a>
+          <a href="#">Devices</a>
+          <a class="is-active" href="#">Folders</a>
+          <a href="#">Settings</a>
+        </nav>
+        <div class="sync-actions">
+          <button class="icon-btn"><i class="ph ph-pause"></i></button>
+          <button class="icon-btn"><i class="ph ph-gear-six"></i></button>
+          <button class="btn btn--primary btn--compact"><i class="ph ph-upload-simple"></i> Upload</button>
+        </div>
+      </div>
+      <div class="thread"></div>
+      <div class="sync-meta"><span>Synced 2 minutes ago</span><span class="mono">3 folders</span></div>
+      <div class="screen-body">
+        <div class="dpage-head">
+          <h3>Folders</h3>
+          <button class="btn btn--primary btn--compact"><i class="ph ph-plus"></i> New folder</button>
+        </div>
+        <div class="dhead dhead--folders"><span>Folder</span><span>Created</span><span>Folder ID</span><span></span></div>
+        <div class="drow drow--folders">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-folder-simple"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">Tax documents</span></div><div class="row-sub">Synced to 2 devices</div></div>
+          </div>
+          <span class="dcell">12/01/2025</span>
+          <span class="dcell dcell--mono">3f9a2c</span>
+          <div class="dcell--action"><button class="icon-btn"><i class="ph ph-trash"></i></button></div>
+        </div>
+        <div class="drow drow--folders">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-folder-simple"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">Contracts</span></div><div class="row-sub">Synced to 2 devices</div></div>
+          </div>
+          <span class="dcell">11/14/2025</span>
+          <span class="dcell dcell--mono">8be114</span>
+          <div class="dcell--action"><button class="icon-btn"><i class="ph ph-trash"></i></button></div>
+        </div>
+        <div class="drow drow--folders">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-folder-simple"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">Scans</span></div><div class="row-sub">Synced to 2 devices</div></div>
+          </div>
+          <span class="dcell">10/30/2025</span>
+          <span class="dcell dcell--mono">c02d77</span>
+          <div class="dcell--action"><button class="icon-btn"><i class="ph ph-trash"></i></button></div>
+        </div>
+      </div>
+      <div class="desktop-foot"><span>3 folders · every approved device syncs all folders.</span><span></span></div>
+    </div>
+    <div class="caption"><strong>Web · Folders</strong><span>/sync/folders</span></div>
+  </div>
+
+  <!-- Web · Settings -->
+  <div class="frame-wrap" style="width: 100%">
+    <div class="desktop">
+      <div class="home-head">
+        <span class="home-title" style="flex: none">Synce</span>
+        <nav class="nav-inline">
+          <a href="#">Library</a>
+          <a href="#">Devices</a>
+          <a href="#">Folders</a>
+          <a class="is-active" href="#">Settings</a>
+        </nav>
+        <div class="sync-actions">
+          <button class="icon-btn"><i class="ph ph-pause"></i></button>
+          <button class="icon-btn"><i class="ph ph-gear-six"></i></button>
+          <button class="btn btn--primary btn--compact"><i class="ph ph-upload-simple"></i> Upload</button>
+        </div>
+      </div>
+      <div class="thread"></div>
+      <div class="sync-meta"><span>Synced 2 minutes ago</span><span class="mono">4 files · 5.9 MB</span></div>
+      <div class="screen-body">
+        <div class="dpage-head"><h3>Settings</h3></div>
+        <div class="web-settings">
+          <div>
+            <div class="section-label">Sync</div>
+            <div class="settings-card">
+              <div class="row">
+                <div class="tile tile--blue"><i class="ph ph-arrows-clockwise"></i></div>
+                <div class="row-main">
+                  <div class="row-title"><span class="name">Sync engine</span></div>
+                  <div class="row-sub">Running · synced 2 minutes ago</div>
+                </div>
+                <button class="btn btn--secondary btn--compact">Pause</button>
+              </div>
+              <div class="row">
+                <div class="tile"><i class="ph ph-devices"></i></div>
+                <div class="row-main">
+                  <div class="row-title"><span class="name">Devices</span></div>
+                  <div class="row-sub">2 devices · 1 waiting</div>
+                </div>
+                <i class="ph ph-caret-right row-chevron"></i>
+              </div>
+              <div class="row">
+                <div class="tile"><i class="ph ph-folder-simple"></i></div>
+                <div class="row-main">
+                  <div class="row-title"><span class="name">Folders</span></div>
+                  <div class="row-sub">3 folders</div>
+                </div>
+                <i class="ph ph-caret-right row-chevron"></i>
+              </div>
+            </div>
+            <div class="section-label">Appearance</div>
+            <div class="settings-card">
+              <div class="row">
+                <div class="tile"><i class="ph ph-sun-horizon"></i></div>
+                <div class="row-main"><div class="row-title"><span class="name">Theme</span></div></div>
+                <div class="theme-options">
+                  <span class="seg is-active">System</span>
+                  <span class="seg">Light</span>
+                  <span class="seg">Dark</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="section-label">Account</div>
+            <div class="settings-card">
+              <div class="row">
+                <div class="avatar-lg"><i class="ph ph-user-circle"></i></div>
+                <div class="row-main">
+                  <div class="row-title"><span class="name">user@example.com</span></div>
+                  <div class="row-sub">Signed in · 2 devices</div>
+                </div>
+              </div>
+            </div>
+            <div class="section-label">About</div>
+            <div class="settings-card">
+              <div class="row">
+                <div class="tile"><i class="ph ph-info"></i></div>
+                <div class="row-main">
+                  <div class="row-title"><span class="name">Version</span></div>
+                  <div class="row-sub">1.0.0</div>
+                </div>
+              </div>
+            </div>
+            <div class="signout" style="justify-content: flex-start">
+              <button class="btn btn--danger"><i class="ph ph-sign-out"></i> Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Web · Settings</strong><span>two-column layout</span></div>
+  </div>
+
+  <!-- Web · Login -->
+  <div class="frame-wrap" style="width: 100%">
+    <div class="desktop desktop--auth">
+      <div class="auth-web">
+        <div class="auth-web-art">
+          <div class="cover-collage" aria-hidden="true">
+            <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
+          </div>
+          <div class="cover-shade"></div>
+          <div class="art-content">
+            <div class="cover-mark"><img src="icon.png" alt="Synce"></div>
+            <div class="cover-brand">Synce</div>
+            <h2>Every paper, on every device.</h2>
+          </div>
+        </div>
+        <div class="auth-web-form">
+          <div class="form-inner">
+            <h3>Welcome back</h3>
+            <p class="form-sub">Sign in to reach your library from any device.</p>
+            <button class="btn btn--google"><i class="ph ph-google-logo"></i> Continue with Google</button>
+            <div class="cover-or">or with email</div>
+            <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
+            <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
+            <button class="btn btn--primary btn--block">Log in</button>
+            <div class="cover-foot">New here? <a href="#">Create an account</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Web · Login</strong><span>split cover · form</span></div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
