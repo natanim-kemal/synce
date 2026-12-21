@@ -12,7 +12,7 @@ class ApiClient {
   final _storage = const FlutterSecureStorage();
   final String baseUrl = const String.fromEnvironment(
     'SYNCE_API_URL',
-    defaultValue: 'http://10.6.159.62:3000',
+    defaultValue: 'http://127.0.0.1:3000',
   );
 
   ApiClient() {
@@ -36,15 +36,20 @@ class ApiClient {
         }
         
         // Extract human-readable message from NestJS response
-        String message = e.message ?? 'Unknown error';
-        if (e.response?.data != null && e.response?.data is Map) {
-          final data = e.response?.data as Map;
-          if (data.containsKey('message')) {
-            final msg = data['message'];
-            if (msg is List) {
-              message = msg.join(', ');
-            } else {
-              message = msg.toString();
+        String message;
+        if (e.response == null && e.type != DioExceptionType.cancel) {
+          message = 'Cannot reach the Synce server. Check your connection and try again.';
+        } else {
+          message = e.message ?? 'Unknown error';
+          if (e.response?.data != null && e.response?.data is Map) {
+            final data = e.response?.data as Map;
+            if (data.containsKey('message')) {
+              final msg = data['message'];
+              if (msg is List) {
+                message = msg.join(', ');
+              } else {
+                message = msg.toString();
+              }
             }
           }
         }
