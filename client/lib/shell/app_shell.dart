@@ -178,11 +178,6 @@ class _DesktopTopBar extends ConsumerWidget {
                 ),
               const Spacer(),
               const SyncControlButton(),
-              SynceIconButton(
-                icon: Ph.gearSix,
-                tooltip: 'Settings',
-                onPressed: () => ref.read(navigationProvider.notifier).state = 3,
-              ),
               const SizedBox(width: 8),
               const _UploadAction(expanded: true),
             ]),
