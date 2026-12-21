@@ -10,7 +10,7 @@ The backend is the file store and the sync source of truth today.
 2. Other devices poll `GET /sync/changes?since=...` and pick up new, updated and deleted files.
 3. Downloads go through `GET /files/download/:id`, which redirects to a presigned S3 URL.
 
-Planned: a Syncthing-based control plane where device agents run the local engine and talk to the backend over an authenticated WebSocket, and PDFs move device to device. The S3 upload/download path stays as the fallback relay for devices that cannot reach each other directly. None of that agent layer exists yet.
+Planned and partially built: a Syncthing-based control plane where device agents run the local engine and talk to the backend. The server supports device enrollment and pairing, per-user folders, and a per-user desired sync state. The agent under `agent/` enrolls with a pairing code, polls its state and folders, and forwards pause/resume to a local Syncthing instance. The S3 upload/download path stays as the fallback relay for devices that cannot reach each other directly.
 
 ## Features
 
@@ -171,11 +171,45 @@ synce/
 
 ### Sync
 - `GET /sync/changes?since=<iso>&cursor=<id>&limit=<n>` - Change feed of new, updated and deleted files
+- `GET /sync/state` - Read the user's desired sync state (`RUNNING` or `PAUSED`)
+- `POST /sync/start`, `POST /sync/resume` - Set the user's sync state to `RUNNING` for all approved devices
+- `POST /sync/pause` - Set the user's sync state to `PAUSED` for all approved devices
+
+### Devices
+- `GET /sync/devices` - List the user's devices
+- `GET /sync/devices/:id` - Get one device
+- `POST /sync/devices/pair` - Approve a pending device with `{ pairingCode }`
+- `POST /sync/devices/:id/pair` - Approve a specific pending device with `{ pairingCode }`
+- `DELETE /sync/devices/:id` - Revoke a device
+
+### Folders
+- `GET /sync/folders` - List the user's folders
+- `POST /sync/folders` - Create a folder with `{ name }`
+- `DELETE /sync/folders/:id` - Delete a folder
+
+### Agent
+- `POST /agent/enroll` - Enroll a device with `{ name, platform, token }` and receive a pairing code (no auth, 5 requests/min)
+- `GET /agent/me` - Get the device for the bearer device token
+- `GET /agent/folders` - List the device owner's folders (requires approved device)
+- `GET /agent/state` - Read the device owner's sync state (requires approved device)
 
 ### Health
 - `GET /health` - Database and storage checks, `503` when degraded
 
-All endpoints except `/auth/*` and `/health` require `Authorization: Bearer <token>`.
+User endpoints require `Authorization: Bearer <jwt>`; `/agent/*` endpoints (except enroll) require `Authorization: Bearer <device token>`; `/auth/*` and `/health` need no auth.
+
+## Device agent
+
+The agent lives in `agent/` and runs with Node 26 directly (no dependencies).
+
+```bash
+cd agent
+npm run enroll -- --server http://localhost:3000 --name "My PC" --syncthing-url http://127.0.0.1:8384 --syncthing-api-key <key>
+# approve the printed pairing code in the Synce app, then:
+npm run start
+```
+
+`npm run enroll` stores the server URL, device token and optional Syncthing settings in `~/.synce-agent/config.json` (override with `--config` or `SYNCE_AGENT_CONFIG`). `npm run start` polls `/agent/me`, `/agent/state` and `/agent/folders` every 10 seconds and calls Syncthing `pause` or `resume` when the desired state changes.
 
 ## Development
 
@@ -191,6 +225,12 @@ npm run test
 ```bash
 cd client
 flutter test
+```
+
+**Agent:**
+```bash
+cd agent
+npm test
 ```
 
 ### Database Management
