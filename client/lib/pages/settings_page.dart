@@ -76,7 +76,8 @@ class _DesktopSettings extends ConsumerWidget {
     final pending = ref.watch(pendingDevicesProvider).length;
     final folders = ref.watch(foldersProvider).valueOrNull ?? const <FolderItem>[];
 
-    return Center(
+    return Align(
+      alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1000),
         child: SingleChildScrollView(
