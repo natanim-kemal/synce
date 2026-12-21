@@ -4,8 +4,9 @@ import { parseArgs } from 'node:util';
 import { AgentApi } from './api.ts';
 import type { SyncState } from './api.ts';
 import { applySyncState } from './agent.ts';
-import { defaultConfigPath, loadConfig, saveConfig } from './config.ts';
+import { defaultBaseDir, defaultConfigPath, loadConfig, saveConfig } from './config.ts';
 import type { AgentConfig } from './config.ts';
+import { provisionSyncthing } from './provision.ts';
 import { SyncthingClient } from './syncthing.ts';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -18,6 +19,7 @@ function parse(argv: string[]) {
       name: { type: 'string' },
       platform: { type: 'string' },
       config: { type: 'string' },
+      'data-dir': { type: 'string' },
       'syncthing-url': { type: 'string' },
       'syncthing-api-key': { type: 'string' },
       interval: { type: 'string' },
@@ -41,16 +43,34 @@ async function enroll(argv: string[]) {
   }
   const name = values.name || hostname();
   const platform = values.platform || process.platform;
+  const syncthingUrl = values['syncthing-url'] || existing?.syncthingUrl;
+  const syncthingApiKey = values['syncthing-api-key'] || existing?.syncthingApiKey;
+  let engineDeviceId: string | undefined;
+  let engineVersion: string | undefined;
+  if (syncthingUrl && syncthingApiKey) {
+    try {
+      const info = await new SyncthingClient(syncthingUrl, syncthingApiKey).systemInfo();
+      engineDeviceId = info.engineDeviceId;
+      engineVersion = info.engineVersion;
+    } catch (error) {
+      console.warn(`Syncthing not reachable during enroll: ${error instanceof Error ? error.message : error}`);
+    }
+  }
+
   const token = randomBytes(24).toString('hex');
   const api = new AgentApi(serverUrl);
-  const result = await api.enroll({ name, platform, token });
+  const result = await api.enroll({ name, platform, token, engineDeviceId, engineVersion });
 
+  const dataDir = values['data-dir'] || existing?.baseDir;
   const config: AgentConfig = { serverUrl, token, deviceId: result.deviceId, name, platform };
-  if (values['syncthing-url']) {
-    config.syncthingUrl = values['syncthing-url'];
+  if (dataDir) {
+    config.baseDir = dataDir;
   }
-  if (values['syncthing-api-key']) {
-    config.syncthingApiKey = values['syncthing-api-key'];
+  if (syncthingUrl) {
+    config.syncthingUrl = syncthingUrl;
+  }
+  if (syncthingApiKey) {
+    config.syncthingApiKey = syncthingApiKey;
   }
   await saveConfig(config, configPath);
 
@@ -71,6 +91,7 @@ async function run(argv: string[]) {
   const values = parse(argv);
   const configPath = values.config || defaultConfigPath();
   const config = await loadConfig(configPath);
+  const baseDir = values['data-dir'] || config.baseDir || defaultBaseDir();
   const api = new AgentApi(config.serverUrl);
   const engine = config.syncthingUrl && config.syncthingApiKey
     ? new SyncthingClient(config.syncthingUrl, config.syncthingApiKey)
@@ -78,6 +99,7 @@ async function run(argv: string[]) {
   const interval = Number(values.interval || process.env.SYNCE_AGENT_INTERVAL || 10000);
   let lastState: SyncState | null = null;
   let lastFolders = '';
+  let lastProvision = '';
 
   for (;;) {
     try {
@@ -88,10 +110,31 @@ async function run(argv: string[]) {
       const { state } = await api.state(config.token);
       lastState = await applySyncState(engine, state, lastState);
       const folders = await api.folders(config.token);
-      const signature = folders.map((folder) => `${folder.id}:${folder.name}`).join(',');
-      if (signature !== lastFolders) {
-        lastFolders = signature;
-        console.log(`Folders: ${folders.map((folder) => folder.name).join(', ') || 'none'}`);
+
+      if (engine) {
+        const info = await engine.systemInfo();
+        if (me.engineDeviceId !== info.engineDeviceId || me.engineVersion !== info.engineVersion) {
+          await api.updateEngine(config.token, info);
+        }
+        const peers = await api.devices(config.token);
+        const signature = JSON.stringify({
+          selfId: info.engineDeviceId,
+          peers: peers.map((peer) => [peer.engineDeviceId, peer.name]),
+          folders: folders.map((folder) => [folder.id, folder.name]),
+        });
+        if (signature !== lastProvision) {
+          const result = await provisionSyncthing(engine, info.engineDeviceId, peers, folders, baseDir);
+          lastProvision = signature;
+          if (result.devicesAdded || result.foldersAdded || result.foldersUpdated) {
+            console.log(`Provisioned Syncthing: ${result.devicesAdded} devices, ${result.foldersAdded} new folders, ${result.foldersUpdated} updated folders`);
+          }
+        }
+      } else {
+        const signature = folders.map((folder) => `${folder.id}:${folder.name}`).join(',');
+        if (signature !== lastFolders) {
+          lastFolders = signature;
+          console.log(`Folders: ${folders.map((folder) => folder.name).join(', ') || 'none'}`);
+        }
       }
     } catch (error) {
       console.error(error instanceof Error ? error.message : error);
