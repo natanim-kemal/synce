@@ -411,6 +411,18 @@ a.tab,
 }
 
 @media (max-width: 900px) {
+  html,
+  body {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  .app-shell {
+    min-height: 100dvh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
   .desktop-only {
     display: none !important;
   }
@@ -436,6 +448,8 @@ a.tab,
 
   .app-main {
     padding: 0 20px 96px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .app-thread {
@@ -516,7 +530,7 @@ a.tab,
     z-index: 1;
     border-left: 0;
     padding: 32px 24px;
-    min-height: 100vh;
+    min-height: 100dvh;
     justify-content: flex-end;
     background: linear-gradient(180deg, transparent 0%, rgba(12, 13, 16, 0.92) 34%, #0c0d10 52%);
   }
