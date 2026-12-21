@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synce · UI reference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 10h-8.35C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H13l2 2 2-2 2 2 4-4.04L21 10zM7 15c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM10 9h8v2h-8zm0-3h8v2h-8zm0 6h4v2h-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></symbol>
+  <symbol id="i-devices" viewBox="0 0 24 24"><path d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-computer" viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M16 1H8C6.34 1 5 2.34 5 4v16c0 1.66 1.34 3 3 3h8c1.66 0 3-1.34 3-3V4c0-1.66-1.34-3-3-3zm-2 20h-4v-1h4v1zm3.25-3H6.75V4h10.5v14z"/></symbol>
+</svg>
+
+<header class="board-header">
+  <div>
+    <h1>Synce · UI reference</h1>
+    <p>Every screen of the Flutter app plus the control-plane additions, rebuilt as web designs. Sources under <code>client/lib</code>.</p>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button class="seg is-active" data-theme-set="light">Light</button>
+    <button class="seg" data-theme-set="dark">Dark</button>
+  </div>
+</header>
+
+<main class="board">
+
+  <!-- Login -->
+  <article class="screen">
+    <div class="frame frame--auth">
+      <div class="auth">
+        <svg class="icon icon--64"><use href="#i-lock"/></svg>
+        <h2 class="headline">Welcome Back</h2>
+        <div class="field">
+          <svg class="icon"><use href="#i-mail"/></svg>
+          <input placeholder="Email">
+        </div>
+        <div class="field">
+          <svg class="icon"><use href="#i-key"/></svg>
+          <input placeholder="Password" type="password">
+        </div>
+        <button class="btn btn--filled">Login</button>
+        <button class="btn btn--text">Create Account</button>
+      </div>
+    </div>
+    <footer class="caption"><strong>Login</strong><span>lib/pages/login_page.dart</span></footer>
+  </article>
+
+  <!-- Register -->
+  <article class="screen">
+    <div class="frame frame--auth">
+      <div class="appbar appbar--back">
+        <button class="icon-btn"><svg class="icon"><use href="#i-back"/></svg></button>
+        <div class="appbar-title">Register</div>
+      </div>
+      <div class="auth auth--top">
+        <div class="field">
+          <svg class="icon"><use href="#i-mail"/></svg>
+          <input placeholder="Email">
+        </div>
+        <div class="field">
+          <svg class="icon"><use href="#i-key"/></svg>
+          <input placeholder="Password" type="password">
+        </div>
+        <button class="btn btn--filled">Register</button>
+      </div>
+    </div>
+    <footer class="caption"><strong>Register</strong><span>lib/pages/register_page.dart</span></footer>
+  </article>
+
+  <!-- Home empty -->
+  <article class="screen">
+    <div class="frame frame--home">
+      <div class="appbar">
+        <div class="appbar-title">Synce</div>
+        <button class="icon-btn"><svg class="icon"><use href="#i-pause"/></svg></button>
+        <button class="icon-btn"><svg class="icon"><use href="#i-settings"/></svg></button>
+      </div>
+      <div class="body">
+        <div class="empty">
+          <svg class="icon icon--64 icon--muted"><use href="#i-library"/></svg>
+          <p class="empty-title">No PDF files yet</p>
+          <button class="btn btn--filled btn--auto">
+            <svg class="icon icon--18"><use href="#i-upload"/></svg>
+            Upload PDF
+          </button>
+        </div>
+      </div>
+      <button class="fab"><svg class="icon"><use href="#i-add"/></svg></button>
+    </div>
+    <footer class="caption"><strong>Home · empty</strong><span>lib/home_page.dart</span></footer>
+  </article>
+
+  <!-- Home with files -->
+  <article class="screen">
+    <div class="frame frame--home">
+      <div class="appbar">
+        <div class="appbar-title">Synce</div>
+        <button class="icon-btn"><svg class="icon"><use href="#i-pause"/></svg></button>
+        <button class="icon-btn"><svg class="icon"><use href="#i-settings"/></svg></button>
+      </div>
+      <div class="body">
+        <table class="table">
+          <thead>
+            <tr><th>Name</th><th>Last Modified</th><th>Size</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>tax-2025.pdf</span></span></td>
+              <td>Today, 14:32</td>
+              <td>240.3 KB</td>
+            </tr>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>contract-final.pdf</span></span></td>
+              <td>12/15/2025</td>
+              <td>1.2 MB</td>
+            </tr>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>project-proposal-final-v3-approved.pdf</span></span></td>
+              <td>11/2/2025</td>
+              <td>88.0 KB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="fab"><svg class="icon"><use href="#i-add"/></svg></button>
+    </div>
+    <footer class="caption"><strong>Home · files</strong><span>lib/home_page.dart · DataTable</span></footer>
+  </article>
+
+  <!-- Upload progress -->
+  <article class="screen">
+    <div class="frame frame--home">
+      <div class="appbar">
+        <div class="appbar-title">Synce</div>
+        <button class="icon-btn"><svg class="icon"><use href="#i-pause"/></svg></button>
+        <button class="icon-btn"><svg class="icon"><use href="#i-settings"/></svg></button>
+      </div>
+      <div class="body">
+        <div class="card card--progress">
+          <p class="progress-name">project-brief.pdf</p>
+          <div class="progress-row">
+            <div class="progress"><i style="width:42%"></i></div>
+            <span class="progress-pct">42%</span>
+          </div>
+          <div class="progress-cancel"><button class="btn btn--text">Cancel</button></div>
+        </div>
+        <div class="card card--progress">
+          <p class="progress-name">invoice-042.pdf</p>
+          <div class="progress-row">
+            <div class="progress"><i style="width:100%"></i></div>
+            <span class="progress-pct progress-pct--done">✓</span>
+          </div>
+        </div>
+        <table class="table">
+          <tbody>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>tax-2025.pdf</span></span></td>
+              <td>Today, 14:32</td>
+              <td>240.3 KB</td>
+            </tr>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>contract-final.pdf</span></span></td>
+              <td>12/15/2025</td>
+              <td>1.2 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="fab"><svg class="icon"><use href="#i-add"/></svg></button>
+    </div>
+    <footer class="caption"><strong>Home · uploading</strong><span>lib/widgets/upload_progress_card.dart</span></footer>
+  </article>
+
+  <!-- File actions sheet -->
+  <article class="screen">
+    <div class="frame frame--overlay">
+      <div class="home-behind">
+        <div class="appbar">
+          <div class="appbar-title">Synce</div>
+          <button class="icon-btn"><svg class="icon"><use href="#i-pause"/></svg></button>
+          <button class="icon-btn"><svg class="icon"><use href="#i-settings"/></svg></button>
+        </div>
+        <table class="table">
+          <thead><tr><th>Name</th><th>Last Modified</th><th>Size</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>tax-2025.pdf</span></span></td>
+              <td>Today, 14:32</td>
+              <td>240.3 KB</td>
+            </tr>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>contract-final.pdf</span></span></td>
+              <td>12/15/2025</td>
+              <td>1.2 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scrim scrim--bottom">
+        <div class="sheet">
+          <div class="list-tile">
+            <svg class="icon"><use href="#i-open"/></svg>
+            <span class="tile-title">Open</span>
+          </div>
+          <div class="list-tile">
+            <svg class="icon icon--danger"><use href="#i-delete"/></svg>
+            <span class="tile-title danger">Delete</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="caption"><strong>File actions · bottom sheet</strong><span>lib/home_page.dart · _showFileActions</span></footer>
+  </article>
+
+  <!-- Delete dialog -->
+  <article class="screen">
+    <div class="frame frame--overlay">
+      <div class="home-behind">
+        <div class="appbar">
+          <div class="appbar-title">Synce</div>
+          <button class="icon-btn"><svg class="icon"><use href="#i-pause"/></svg></button>
+          <button class="icon-btn"><svg class="icon"><use href="#i-settings"/></svg></button>
+        </div>
+        <table class="table">
+          <thead><tr><th>Name</th><th>Last Modified</th><th>Size</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>tax-2025.pdf</span></span></td>
+              <td>Today, 14:32</td>
+              <td>240.3 KB</td>
+            </tr>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>contract-final.pdf</span></span></td>
+              <td>12/15/2025</td>
+              <td>1.2 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scrim">
+        <div class="dialog">
+          <h3 class="dialog-title">Delete File?</h3>
+          <p class="dialog-body">Delete "contract-final.pdf"?</p>
+          <div class="dialog-actions">
+            <button class="btn btn--text">Cancel</button>
+            <button class="btn btn--text danger">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="caption"><strong>Delete confirmation</strong><span>lib/home_page.dart · AlertDialog</span></footer>
+  </article>
+
+  <!-- Settings dialog -->
+  <article class="screen">
+    <div class="frame frame--overlay">
+      <div class="home-behind">
+        <div class="appbar">
+          <div class="appbar-title">Synce</div>
+          <button class="icon-btn"><svg class="icon"><use href="#i-pause"/></svg></button>
+          <button class="icon-btn"><svg class="icon"><use href="#i-settings"/></svg></button>
+        </div>
+        <table class="table">
+          <thead><tr><th>Name</th><th>Last Modified</th><th>Size</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>tax-2025.pdf</span></span></td>
+              <td>Today, 14:32</td>
+              <td>240.3 KB</td>
+            </tr>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>contract-final.pdf</span></span></td>
+              <td>12/15/2025</td>
+              <td>1.2 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scrim">
+        <div class="dialog">
+          <h3 class="dialog-title">Settings</h3>
+          <div class="dialog-content">
+            <div class="list-tile">
+              <svg class="icon"><use href="#i-person"/></svg>
+              <div class="tile-main">
+                <div class="tile-title">Account</div>
+                <div class="tile-sub">Logged in</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="list-tile">
+              <svg class="icon"><use href="#i-sync"/></svg>
+              <div class="tile-main">
+                <div class="tile-title">Sync engine</div>
+                <div class="tile-sub">Running</div>
+              </div>
+              <button class="btn btn--text">Pause</button>
+            </div>
+            <div class="list-tile">
+              <svg class="icon"><use href="#i-devices"/></svg>
+              <div class="tile-main">
+                <div class="tile-title">Devices</div>
+                <div class="tile-sub">2 devices · 1 waiting</div>
+              </div>
+              <svg class="icon icon--muted"><use href="#i-chevron"/></svg>
+            </div>
+            <div class="list-tile">
+              <svg class="icon"><use href="#i-folder"/></svg>
+              <div class="tile-main">
+                <div class="tile-title">Folders</div>
+                <div class="tile-sub">3 folders</div>
+              </div>
+              <svg class="icon icon--muted"><use href="#i-chevron"/></svg>
+            </div>
+            <div class="divider"></div>
+            <div class="list-tile">
+              <svg class="icon"><use href="#i-info"/></svg>
+              <div class="tile-main">
+                <div class="tile-title">Version</div>
+                <div class="tile-sub">1.0.0</div>
+              </div>
+            </div>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn--text">Close</button>
+            <button class="btn btn--filled btn--auto">
+              <svg class="icon icon--18"><use href="#i-logout"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  <footer class="caption"><strong>Settings · control plane</strong><span>lib/home_page.dart · _showSettingsDialog</span></footer>
+  </article>
+
+  <!-- Feedback states -->
+  <article class="screen">
+    <div class="frame frame--states">
+      <div class="states">
+        <div class="state-block">
+          <div class="state-label">Login · loading</div>
+          <div class="field">
+            <svg class="icon"><use href="#i-mail"/></svg>
+            <input placeholder="Email" value="user@example.com">
+          </div>
+          <div class="field">
+            <svg class="icon"><use href="#i-key"/></svg>
+            <input placeholder="Password" type="password" value="password">
+          </div>
+          <button class="btn btn--filled"><span class="spinner"></span></button>
+        </div>
+        <div class="state-block">
+          <div class="state-label">Login · error</div>
+          <div class="field">
+            <svg class="icon"><use href="#i-mail"/></svg>
+            <input placeholder="Email">
+          </div>
+          <div class="field">
+            <svg class="icon"><use href="#i-key"/></svg>
+            <input placeholder="Password" type="password">
+          </div>
+          <p class="error-text">DioException: Invalid email or password</p>
+          <button class="btn btn--filled">Login</button>
+        </div>
+        <div class="state-block">
+          <div class="state-label">Snackbar · sync success</div>
+          <div class="snackbar snackbar--light">
+            <svg class="icon icon--18"><use href="#i-check"/></svg>
+            Synced successfully
+          </div>
+        </div>
+        <div class="state-block">
+          <div class="state-label">Snackbar · sync failed</div>
+          <div class="snackbar snackbar--error">Sync failed: Connection refused</div>
+        </div>
+      </div>
+    </div>
+    <footer class="caption"><strong>Feedback states</strong><span>login_page.dart · home_page.dart</span></footer>
+  </article>
+
+  <!-- Home paused + pending device -->
+  <article class="screen">
+    <div class="frame frame--home">
+      <div class="appbar">
+        <div class="appbar-title">Synce</div>
+        <span class="chip appbar-chip">Paused</span>
+        <button class="icon-btn"><svg class="icon"><use href="#i-play"/></svg></button>
+        <button class="icon-btn"><svg class="icon"><use href="#i-settings"/></svg></button>
+      </div>
+      <div class="banner">
+        <svg class="icon"><use href="#i-devices"/></svg>
+        <div class="banner-main">
+          <div class="banner-title">Pixel 8 wants to pair</div>
+          <div class="banner-sub">Android · code F7K2QD</div>
+        </div>
+        <button class="btn btn--text">Review</button>
+      </div>
+      <div class="body">
+        <table class="table">
+          <thead><tr><th>Name</th><th>Last Modified</th><th>Size</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>tax-2025.pdf</span></span></td>
+              <td>Today, 14:32</td>
+              <td>240.3 KB</td>
+            </tr>
+            <tr>
+              <td><span class="file-name"><svg class="icon icon--20 icon--pdf"><use href="#i-pdf"/></svg><span>contract-final.pdf</span></span></td>
+              <td>12/15/2025</td>
+              <td>1.2 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="fab"><svg class="icon"><use href="#i-add"/></svg></button>
+    </div>
+    <footer class="caption"><strong>Home · paused + pending device</strong><span>/sync/state · /sync/devices</span></footer>
+  </article>
+
+  <!-- Devices -->
+  <article class="screen">
+    <div class="frame frame--home">
+      <div class="appbar appbar--back">
+        <button class="icon-btn"><svg class="icon"><use href="#i-back"/></svg></button>
+        <div class="appbar-title">Devices</div>
+      </div>
+      <div class="page-body">
+        <div class="padded">
+          <button class="btn btn--filled">Pair device</button>
+        </div>
+        <div class="list">
+          <div class="row">
+            <div class="avatar"><svg class="icon"><use href="#i-computer"/></svg></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">DESKTOP-7F3K</span><span class="chip chip--solid">Approved</span></div>
+              <div class="row-sub">Windows · engine 1.27.2 · seen 2 min ago</div>
+            </div>
+            <div class="row-actions"><button class="btn btn--text danger">Revoke</button></div>
+          </div>
+          <div class="row">
+            <div class="avatar"><svg class="icon"><use href="#i-phone"/></svg></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Pixel 8</span><span class="chip chip--attention">Pending</span></div>
+              <div class="row-sub">Android · code F7K2QD</div>
+            </div>
+            <div class="row-actions"><button class="btn btn--filled btn--auto">Approve</button></div>
+          </div>
+          <div class="row row--muted">
+            <div class="avatar"><svg class="icon"><use href="#i-computer"/></svg></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">old-laptop</span><span class="chip">Revoked</span></div>
+              <div class="row-sub">Windows · revoked 12/18/2025</div>
+            </div>
+            <div class="row-actions"><button class="icon-btn"><svg class="icon"><use href="#i-delete"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="caption"><strong>Devices</strong><span>/sync/devices · /sync/devices/:id/pair · DELETE /sync/devices/:id</span></footer>
+  </article>
+
+  <!-- Pair device dialog -->
+  <article class="screen">
+    <div class="frame frame--overlay">
+      <div class="home-behind">
+        <div class="appbar appbar--back">
+          <button class="icon-btn"><svg class="icon"><use href="#i-back"/></svg></button>
+          <div class="appbar-title">Devices</div>
+        </div>
+        <div class="padded">
+          <button class="btn btn--filled">Pair device</button>
+        </div>
+        <div class="list">
+          <div class="row">
+            <div class="avatar"><svg class="icon"><use href="#i-computer"/></svg></div>
+            <div class="row-main">
+              <div class="row-title"><span class="name">DESKTOP-7F3K</span><span class="chip chip--solid">Approved</span></div>
+              <div class="row-sub">Windows · engine 1.27.2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scrim">
+        <div class="dialog">
+          <h3 class="dialog-title">Pair device</h3>
+          <p class="dialog-body">Enter the code shown by the Synce agent on the device you want to connect.</p>
+          <div class="field" style="margin-top:16px">
+            <input class="code-input" placeholder="Pairing code" value="F7K2QD">
+          </div>
+          <p class="error-text" style="text-align:left;margin-top:8px">Invalid pairing code</p>
+          <div class="dialog-actions">
+            <button class="btn btn--text">Cancel</button>
+            <button class="btn btn--filled btn--auto">Pair</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="caption"><strong>Pair device · dialog</strong><span>POST /sync/devices/pair</span></footer>
+  </article>
+
+  <!-- Folders -->
+  <article class="screen">
+    <div class="frame frame--home">
+      <div class="appbar appbar--back">
+        <button class="icon-btn"><svg class="icon"><use href="#i-back"/></svg></button>
+        <div class="appbar-title">Folders</div>
+      </div>
+      <div class="page-body">
+        <div class="list">
+          <div class="row">
+            <svg class="icon"><use href="#i-folder"/></svg>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Tax documents</span></div>
+              <div class="row-sub">Created 12/01/2025</div>
+            </div>
+            <div class="row-actions"><button class="icon-btn"><svg class="icon"><use href="#i-delete"/></svg></button></div>
+          </div>
+          <div class="row">
+            <svg class="icon"><use href="#i-folder"/></svg>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Contracts</span></div>
+              <div class="row-sub">Created 11/14/2025</div>
+            </div>
+            <div class="row-actions"><button class="icon-btn"><svg class="icon"><use href="#i-delete"/></svg></button></div>
+          </div>
+          <div class="row">
+            <svg class="icon"><use href="#i-folder"/></svg>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Scans</span></div>
+              <div class="row-sub">Created 10/30/2025</div>
+            </div>
+            <div class="row-actions"><button class="icon-btn"><svg class="icon"><use href="#i-delete"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+      <button class="fab"><svg class="icon"><use href="#i-add"/></svg></button>
+    </div>
+    <footer class="caption"><strong>Folders</strong><span>GET · POST · DELETE /sync/folders</span></footer>
+  </article>
+
+  <!-- New folder dialog -->
+  <article class="screen">
+    <div class="frame frame--overlay">
+      <div class="home-behind">
+        <div class="appbar appbar--back">
+          <button class="icon-btn"><svg class="icon"><use href="#i-back"/></svg></button>
+          <div class="appbar-title">Folders</div>
+        </div>
+        <div class="list">
+          <div class="row">
+            <svg class="icon"><use href="#i-folder"/></svg>
+            <div class="row-main">
+              <div class="row-title"><span class="name">Tax documents</span></div>
+              <div class="row-sub">Created 12/01/2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scrim">
+        <div class="dialog">
+          <h3 class="dialog-title">New folder</h3>
+          <div class="field" style="margin-top:16px">
+            <input placeholder="Folder name">
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn--text">Cancel</button>
+            <button class="btn btn--filled btn--auto">Create</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="caption"><strong>New folder · dialog</strong><span>POST /sync/folders</span></footer>
+  </article>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
