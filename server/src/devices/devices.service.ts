@@ -1,6 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
+import { AgentGatewayService } from '../gateway/agent-gateway.service';
 
 export const DEVICE_PLATFORMS = ['windows', 'android', 'macos', 'linux'] as const;
 
@@ -28,7 +29,7 @@ export interface EnrollInput {
     engineVersion?: string;
 }
 
-function hashToken(token: string): string {
+export function hashToken(token: string): string {
     return createHash('sha256').update(token).digest('hex');
 }
 
@@ -48,7 +49,10 @@ function normalizeCode(code: string): string {
 
 @Injectable()
 export class DevicesService {
-    constructor(private prisma: PrismaService) { }
+    constructor(
+        private prisma: PrismaService,
+        private gateway: AgentGatewayService,
+    ) { }
 
     async enroll(input: EnrollInput) {
         const name = typeof input.name === 'string' ? input.name.trim() : '';
@@ -162,11 +166,15 @@ export class DevicesService {
         if (Object.keys(data).length === 0) {
             throw new BadRequestException('engineDeviceId or engineVersion is required');
         }
-        return this.prisma.device.update({
+        const updated = await this.prisma.device.update({
             where: { id: device.id },
             data,
             select: { id: true, engineDeviceId: true, engineVersion: true },
         });
+        if (device.userId) {
+            await this.gateway.notifyDevices(device.userId);
+        }
+        return updated;
     }
 
     async listPeers(token: string) {
@@ -222,7 +230,7 @@ export class DevicesService {
             throw new BadRequestException('Invalid pairing code');
         }
 
-        return this.prisma.device.update({
+        const approved = await this.prisma.device.update({
             where: { id: device.id },
             data: {
                 userId,
@@ -233,6 +241,8 @@ export class DevicesService {
             },
             select: publicDeviceSelect,
         });
+        await this.gateway.notifyDevices(userId);
+        return approved;
     }
 
     async revoke(userId: string, deviceId: string) {
@@ -243,6 +253,8 @@ export class DevicesService {
         if (result.count === 0) {
             throw new NotFoundException('Device not found');
         }
+        this.gateway.disconnectDevice(deviceId);
+        await this.gateway.notifyDevices(userId);
         return { id: deviceId, status: 'REVOKED' };
     }
 }
