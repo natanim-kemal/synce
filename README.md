@@ -10,7 +10,7 @@ The backend is the file store and the sync source of truth today.
 2. Other devices poll `GET /sync/changes?since=...` and pick up new, updated and deleted files.
 3. Downloads go through `GET /files/download/:id`, which redirects to a presigned S3 URL.
 
-Planned and partially built: a Syncthing-based control plane where device agents run the local engine and talk to the backend. The server supports device enrollment and pairing, per-user folders, and a per-user desired sync state. The agent under `agent/` enrolls with a pairing code, polls its state and folders, and forwards pause/resume to a local Syncthing instance. The S3 upload/download path stays as the fallback relay for devices that cannot reach each other directly.
+Planned and partially built: a Syncthing-based control plane where device agents run the local engine and talk to the backend. The server supports device enrollment and pairing, per-user folders, and a per-user desired sync state. The agent under `agent/` enrolls with a pairing code, reports its Syncthing device ID, provisions peers and folders, polls the desired sync state, and forwards pause/resume to a local Syncthing instance. The S3 upload/download path stays as the fallback relay for devices that cannot reach each other directly.
 
 ## Features
 
@@ -190,6 +190,8 @@ synce/
 ### Agent
 - `POST /agent/enroll` - Enroll a device with `{ name, platform, token }` and receive a pairing code (no auth, 5 requests/min)
 - `GET /agent/me` - Get the device for the bearer device token
+- `PATCH /agent/me` - Report `{ engineDeviceId, engineVersion }` from the local Syncthing engine
+- `GET /agent/devices` - List other approved devices of the same user with a reported engine device ID (requires approved device)
 - `GET /agent/folders` - List the device owner's folders (requires approved device)
 - `GET /agent/state` - Read the device owner's sync state (requires approved device)
 
@@ -209,7 +211,7 @@ npm run enroll -- --server http://localhost:3000 --name "My PC" --syncthing-url 
 npm run start
 ```
 
-`npm run enroll` stores the server URL, device token and optional Syncthing settings in `~/.synce-agent/config.json` (override with `--config` or `SYNCE_AGENT_CONFIG`). `npm run start` polls `/agent/me`, `/agent/state` and `/agent/folders` every 10 seconds and calls Syncthing `pause` or `resume` when the desired state changes.
+`npm run enroll` reads the local Syncthing device ID and version, stores the server URL, device token, optional Syncthing settings and optional base directory in `~/.synce-agent/config.json` (override with `--config` or `SYNCE_AGENT_CONFIG`). `npm run start` polls `/agent/me`, `/agent/state`, `/agent/folders` and `/agent/devices` every 10 seconds: it pauses or resumes Syncthing when the desired state changes, adds other approved devices as Syncthing peers, and creates or updates Syncthing folders with ID equal to the server folder and local path `<base dir>/<sanitized folder name>-<first 8 chars of folder id>`. The base dir defaults to `~/Synce` and can be set with `--data-dir` on `enroll` or `run`. Existing Syncthing folders are never deleted and their paths are not changed.
 
 ## Development
 
