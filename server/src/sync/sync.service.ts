@@ -1,9 +1,30 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { SyncState } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class SyncService {
     constructor(private prisma: PrismaService) { }
+
+    async getState(userId: string) {
+        const user = await this.prisma.user.findUnique({
+            where: { id: userId },
+            select: { syncState: true },
+        });
+        if (!user) {
+            throw new NotFoundException('User not found');
+        }
+        return { state: user.syncState };
+    }
+
+    async setState(userId: string, state: SyncState) {
+        const user = await this.prisma.user.update({
+            where: { id: userId },
+            data: { syncState: state },
+            select: { syncState: true },
+        });
+        return { state: user.syncState };
+    }
 
     async getChanges(userId: string, since: Date, limit: number = 100, cursor?: string) {
         const cursorObj = cursor ? { id: cursor } : undefined;
