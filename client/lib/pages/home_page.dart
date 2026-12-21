@@ -337,7 +337,7 @@ class _DesktopLibrary extends ConsumerWidget {
             ),
             const UploadProgressList(),
             const SizedBox(height: 10),
-            _DesktopHeader(),
+            if (filesState.valueOrNull?.isNotEmpty ?? false) _DesktopHeader(),
             Expanded(
               child: filesState.when(
                 data: (files) => files.isEmpty
