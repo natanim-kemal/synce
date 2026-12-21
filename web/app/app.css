@@ -18,6 +18,37 @@ a.tab,
   text-decoration: none;
 }
 
+.app-nav a,
+.tab,
+.tab-solo,
+.icon-btn,
+.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-nav a:focus,
+.tab:focus,
+.tab-solo:focus,
+.icon-btn:focus,
+.btn:focus {
+  outline: none;
+}
+
+.app-nav a:focus-visible,
+.tab:focus-visible,
+.tab-solo:focus-visible,
+.icon-btn:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.form-hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -368,6 +399,17 @@ a.tab,
   display: none;
 }
 
+.app-main > .desktop-only {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.helper {
+  margin-top: auto;
+}
+
 @media (max-width: 900px) {
   .desktop-only {
     display: none !important;
@@ -375,6 +417,13 @@ a.tab,
 
   .mobile-only {
     display: block;
+  }
+
+  .app-main > .mobile-only {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .mobile-head.mobile-only {
