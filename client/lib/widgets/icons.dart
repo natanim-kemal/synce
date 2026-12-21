@@ -1,0 +1,55 @@
+import 'package:flutter/widgets.dart';
+
+class Ph {
+  Ph._();
+
+  static const house = IconData(0xe2c2, fontFamily: 'Phosphor');
+  static const devices = IconData(0xeba4, fontFamily: 'Phosphor');
+  static const folderSimple = IconData(0xe25a, fontFamily: 'Phosphor');
+  static const gearSix = IconData(0xe272, fontFamily: 'Phosphor');
+  static const uploadSimple = IconData(0xe4c0, fontFamily: 'Phosphor');
+  static const pause = IconData(0xe39e, fontFamily: 'Phosphor');
+  static const play = IconData(0xe3d0, fontFamily: 'Phosphor');
+  static const filePdf = IconData(0xe702, fontFamily: 'Phosphor');
+  static const plus = IconData(0xe3d4, fontFamily: 'Phosphor');
+  static const trash = IconData(0xe4a6, fontFamily: 'Phosphor');
+  static const caretRight = IconData(0xe13a, fontFamily: 'Phosphor');
+  static const info = IconData(0xe2ce, fontFamily: 'Phosphor');
+  static const phone = IconData(0xe3b8, fontFamily: 'Phosphor');
+  static const desktop = IconData(0xe560, fontFamily: 'Phosphor');
+  static const userCircle = IconData(0xe4c4, fontFamily: 'Phosphor');
+  static const arrowsClockwise = IconData(0xe094, fontFamily: 'Phosphor');
+  static const sunHorizon = IconData(0xe5b6, fontFamily: 'Phosphor');
+  static const signOut = IconData(0xe42a, fontFamily: 'Phosphor');
+  static const googleLogo = IconData(0xe292, fontFamily: 'Phosphor');
+  static const envelopeSimple = IconData(0xe218, fontFamily: 'Phosphor');
+  static const lockKey = IconData(0xe2fe, fontFamily: 'Phosphor');
+  static const books = IconData(0xe758, fontFamily: 'Phosphor');
+  static const cloudCheck = IconData(0xe1b0, fontFamily: 'Phosphor');
+  static const x = IconData(0xe4f6, fontFamily: 'Phosphor');
+  static const check = IconData(0xe182, fontFamily: 'Phosphor');
+  static const eye = IconData(0xe220, fontFamily: 'Phosphor');
+  static const eyeSlash = IconData(0xe224, fontFamily: 'Phosphor');
+  static const warningCircle = IconData(0xe4e2, fontFamily: 'Phosphor');
+  static const checkCircle = IconData(0xe184, fontFamily: 'Phosphor');
+  static const clock = IconData(0xe19a, fontFamily: 'Phosphor');
+  static const arrowRight = IconData(0xe06c, fontFamily: 'Phosphor');
+  static const arrowLeft = IconData(0xe058, fontFamily: 'Phosphor');
+  static const arrowSquareOut = IconData(0xe5de, fontFamily: 'Phosphor');
+  static const laptop = IconData(0xe586, fontFamily: 'Phosphor');
+  static const hardDrives = IconData(0xe2a0, fontFamily: 'Phosphor');
+  static const deviceMobile = IconData(0xe1e0, fontFamily: 'Phosphor');
+  static const spinnerGap = IconData(0xe66c, fontFamily: 'Phosphor');
+  static const cloudArrowDown = IconData(0xe1ac, fontFamily: 'Phosphor');
+  static const cloudArrowUp = IconData(0xe1ae, fontFamily: 'Phosphor');
+  static const magnifyingGlass = IconData(0xe30c, fontFamily: 'Phosphor');
+  static const caretDown = IconData(0xe136, fontFamily: 'Phosphor');
+  static const fingerprint = IconData(0xe23e, fontFamily: 'Phosphor');
+  static const key = IconData(0xe2d6, fontFamily: 'Phosphor');
+  static const user = IconData(0xe4c2, fontFamily: 'Phosphor');
+  static const calendarBlank = IconData(0xe10a, fontFamily: 'Phosphor');
+  static const hash = IconData(0xe2a2, fontFamily: 'Phosphor');
+  static const wifiHigh = IconData(0xe4ea, fontFamily: 'Phosphor');
+  static const wifiSlash = IconData(0xe4f2, fontFamily: 'Phosphor');
+  static const power = IconData(0xe3da, fontFamily: 'Phosphor');
+}
