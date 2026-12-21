@@ -1,0 +1,15 @@
+{
+  "name": "synce-agent",
+  "version": "0.1.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.ts run",
+    "enroll": "node src/cli.ts enroll",
+    "status": "node src/cli.ts status",
+    "test": "node --test src/*.spec.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
