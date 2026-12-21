@@ -80,4 +80,47 @@ describe('DevicesService', () => {
 
     await expect(service.authenticateApproved('t'.repeat(32))).resolves.toMatchObject({ id: 'd1', userId: 'u1' });
   });
+
+  it('lists other approved devices with an engine id as peers', async () => {
+    prisma.device.findUnique.mockResolvedValue({ id: 'd1', status: 'APPROVED', userId: 'u1' });
+    prisma.device.findMany.mockResolvedValue([{ id: 'd2', name: 'Phone', engineDeviceId: 'P1' }]);
+
+    await expect(service.listPeers('t'.repeat(32))).resolves.toEqual([{ id: 'd2', name: 'Phone', engineDeviceId: 'P1' }]);
+    expect(prisma.device.findMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({
+        userId: 'u1',
+        status: 'APPROVED',
+        engineDeviceId: { not: null },
+        id: { not: 'd1' },
+      }),
+    }));
+  });
+
+  it('refuses peer listing for an unapproved device', async () => {
+    prisma.device.findUnique.mockResolvedValue({ id: 'd1', status: 'PENDING', userId: null });
+
+    await expect(service.listPeers('t'.repeat(32))).rejects.toThrow('Device is not approved yet');
+    expect(prisma.device.findMany).not.toHaveBeenCalled();
+  });
+
+  it('updates engine device info', async () => {
+    prisma.device.findUnique.mockResolvedValue({ id: 'd1', status: 'APPROVED', userId: 'u1' });
+    prisma.device.update.mockResolvedValue({ id: 'd1', engineDeviceId: 'P1', engineVersion: 'v2' });
+
+    await expect(service.updateEngine('t'.repeat(32), { engineDeviceId: ' P1 ', engineVersion: ' v2 ' }))
+      .resolves.toEqual({ id: 'd1', engineDeviceId: 'P1', engineVersion: 'v2' });
+    expect(prisma.device.update).toHaveBeenCalledWith(expect.objectContaining({
+      where: { id: 'd1' },
+      data: { engineDeviceId: 'P1', engineVersion: 'v2' },
+    }));
+  });
+
+  it('rejects empty engine info updates', async () => {
+    prisma.device.findUnique.mockResolvedValue({ id: 'd1', status: 'APPROVED', userId: 'u1' });
+
+    await expect(service.updateEngine('t'.repeat(32), {})).rejects.toThrow('engineDeviceId or engineVersion is required');
+    await expect(service.updateEngine('t'.repeat(32), { engineDeviceId: '  ' }))
+      .rejects.toThrow('engineDeviceId must be 1-128 characters');
+    expect(prisma.device.update).not.toHaveBeenCalled();
+  });
 });
