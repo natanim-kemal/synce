@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'icons.dart';
 import '../theme.dart';
 import 'synce_ui.dart';
@@ -206,7 +207,7 @@ class _Mark extends StatelessWidget {
       height: 64,
       child: Center(
         child: Image.asset(
-          'assets/icon.png',
+          'assets/synce-mark.png',
           width: size,
           errorBuilder: (_, __, ___) => Icon(Ph.books, color: Colors.white, size: size * 0.8),
         ),
@@ -261,6 +262,8 @@ class AuthForm extends StatelessWidget {
   final String submitLabel;
   final bool busy;
   final String? error;
+  final String? passwordError;
+  final String? passwordHelper;
   final VoidCallback onSubmit;
   final VoidCallback onGoogle;
   final Widget footer;
@@ -275,6 +278,8 @@ class AuthForm extends StatelessWidget {
     required this.onGoogle,
     required this.footer,
     this.error,
+    this.passwordError,
+    this.passwordHelper,
   });
 
   @override
@@ -294,10 +299,10 @@ class AuthForm extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SynceRadius.md)),
                 textStyle: SynceText.label(const Color(0xFF15171A)).copyWith(fontSize: 14),
               ),
-              child: Row(mainAxisSize: MainAxisSize.min, children: const [
-                Icon(Ph.googleLogo, size: 19),
-                SizedBox(width: 8),
-                Text('Continue with Google'),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                SvgPicture.asset('assets/google-g.svg', width: 19, height: 19),
+                const SizedBox(width: 8),
+                const Text('Continue with Google'),
               ]),
             ),
           ),
@@ -329,6 +334,13 @@ class AuthForm extends StatelessWidget {
             obscure: true,
             onSubmitted: (_) => onSubmit(),
           ),
+          if (passwordError != null) ...[
+            const SizedBox(height: 8),
+            Text(passwordError!, style: SynceText.caption(p.danger)),
+          ] else if (passwordHelper != null) ...[
+            const SizedBox(height: 8),
+            Text(passwordHelper!, style: SynceText.caption(Colors.white.withValues(alpha: 0.45))),
+          ],
           if (error != null) ...[
             const SizedBox(height: 10),
             Text(error!, style: SynceText.caption(p.danger)),
