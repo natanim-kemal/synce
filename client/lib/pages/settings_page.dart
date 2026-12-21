@@ -301,12 +301,12 @@ class _ThemeRow extends ConsumerWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
-                  color: mode == options[i] ? p.ink : Colors.transparent,
+                  color: mode == options[i] ? p.blue : Colors.transparent,
                   borderRadius: BorderRadius.circular(SynceRadius.sm),
                 ),
                 child: Text(
                   labels[i],
-                  style: SynceText.caption(mode == options[i] ? p.paper : p.muted).copyWith(fontSize: 11.5),
+                  style: SynceText.caption(mode == options[i] ? Colors.white : p.muted).copyWith(fontSize: 11.5),
                 ),
               ),
             ),
