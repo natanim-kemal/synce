@@ -1,6 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../logic/auth_provider.dart';
+import '../widgets/auth_cover.dart';
 import 'register_page.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -13,90 +15,44 @@ class LoginPage extends ConsumerStatefulWidget {
 class _LoginPageState extends ConsumerState<LoginPage> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
 
-    return Scaffold(
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Icon(Icons.lock_outline, size: 64, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(height: 32),
-                  Text(
-                    'Welcome Back',
-                    style: Theme.of(context).textTheme.headlineMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 32),
-                  TextFormField(
-                    controller: _emailController,
-                    decoration: const InputDecoration(
-                      labelText: 'Email',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.email_outlined),
-                    ),
-                    validator: (value) => value!.isEmpty ? 'Required' : null,
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _passwordController,
-                    decoration: const InputDecoration(
-                      labelText: 'Password',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.key_outlined),
-                    ),
-                    obscureText: true,
-                    validator: (value) => value!.isEmpty ? 'Required' : null,
-                  ),
-                  const SizedBox(height: 24),
-                  if (authState is AsyncError)
-                    Text(
-                      authState.error.toString(),
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
-                      textAlign: TextAlign.center,
-                    ),
-                  const SizedBox(height: 16),
-                  FilledButton(
-                    onPressed: authState.isLoading ? null : _login,
-                    child: authState.isLoading
-                        ? const CircularProgressIndicator()
-                        : const Text('Login'),
-                  ),
-                  const SizedBox(height: 16),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const RegisterPage()),
-                      );
-                    },
-                    child: const Text('Create Account'),
-                  ),
-                ],
-              ),
-            ),
-          ),
+    return AuthCover(
+      form: AuthForm(
+        email: _emailController,
+        password: _passwordController,
+        submitLabel: 'Log in',
+        busy: authState.isLoading,
+        error: authState.hasError ? _message(authState.error) : null,
+        onSubmit: () => ref.read(authProvider.notifier).login(_emailController.text.trim(), _passwordController.text),
+        onGoogle: () => _notAvailable(context),
+        footer: AuthFooterLink(
+          prompt: 'New here?',
+          action: 'Create an account',
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RegisterPage())),
         ),
       ),
     );
   }
+}
 
-  void _login() {
-    if (_formKey.currentState!.validate()) {
-      ref.read(authProvider.notifier).login(
-            _emailController.text,
-            _passwordController.text,
-          );
-    }
-  }
+void _notAvailable(BuildContext context) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text('Google sign-in is not available yet. Use email and password.')),
+  );
+}
+
+String _message(Object? error) {
+  if (error is DioException) return error.message ?? 'Something went wrong';
+  return error.toString().replaceFirst('Exception: ', '');
 }
