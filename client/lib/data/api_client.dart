@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -65,18 +66,21 @@ class ApiClient {
 
   Future<void> logout() async {
     await _storage.delete(key: 'auth_token');
+    await _storage.delete(key: 'auth_email');
   }
 
   Future<void> login(String email, String password) async {
     final response = await _dio.post('/auth/login', data: {'email': email, 'password': password});
     final token = response.data['accessToken'];
     await _storage.write(key: 'auth_token', value: token);
+    await saveEmail(email);
   }
 
   Future<void> register(String email, String password) async {
     final response = await _dio.post('/auth/register', data: {'email': email, 'password': password});
     final token = response.data['accessToken'];
     await _storage.write(key: 'auth_token', value: token);
+    await saveEmail(email);
   }
 
   Future<void> uploadFile(
@@ -120,5 +124,53 @@ class ApiClient {
         onProgress?.call(count, total);
       },
     );
+  }
+
+  Future<String> deviceId() async {
+    final existing = await _storage.read(key: 'device_id');
+    if (existing != null) return existing;
+    final random = Random.secure();
+    final id = 'client-${List.generate(16, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()}';
+    await _storage.write(key: 'device_id', value: id);
+    return id;
+  }
+
+  Future<String?> email() => _storage.read(key: 'auth_email');
+
+  Future<void> saveEmail(String value) => _storage.write(key: 'auth_email', value: value);
+
+  Future<List<Map<String, dynamic>>> getDevices() async {
+    final response = await _dio.get('/sync/devices');
+    return (response.data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<Map<String, dynamic>> pairDevice(String code, {String? deviceId}) async {
+    final path = deviceId == null ? '/sync/devices/pair' : '/sync/devices/$deviceId/pair';
+    final response = await _dio.post(path, data: {'code': code});
+    return response.data as Map<String, dynamic>;
+  }
+
+  Future<void> revokeDevice(String deviceId) => _dio.delete('/sync/devices/$deviceId');
+
+  Future<List<Map<String, dynamic>>> getFolders() async {
+    final response = await _dio.get('/sync/folders');
+    return (response.data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<Map<String, dynamic>> createFolder(String name) async {
+    final response = await _dio.post('/sync/folders', data: {'name': name});
+    return response.data as Map<String, dynamic>;
+  }
+
+  Future<void> deleteFolder(String folderId) => _dio.delete('/sync/folders/$folderId');
+
+  Future<String> getSyncState() async {
+    final response = await _dio.get('/sync/state');
+    return response.data['state'] as String;
+  }
+
+  Future<String> setSyncState(String action) async {
+    final response = await _dio.post('/sync/$action');
+    return response.data['state'] as String;
   }
 }
