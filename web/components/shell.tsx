@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
@@ -64,9 +65,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <span className="wordmark">Synce</span>
           <nav className="app-nav">
             {NAV.map((item) => (
-              <a key={item.href} href={item.href} className={pathname === item.href ? 'is-active' : ''}>
+              <Link key={item.href} href={item.href} className={pathname === item.href ? 'is-active' : ''}>
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="app-actions">
@@ -97,9 +98,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <nav className="mobile-dock mobile-only" aria-label="Sections">
         <div className="tabbar">
           {NAV.map((item, index) => (
-            <a key={item.href} href={item.href} className={`tab${pathname === item.href ? ' tab--active' : ''}`} aria-label={item.label}>
+            <Link key={item.href} href={item.href} className={`tab${pathname === item.href ? ' tab--active' : ''}`} aria-label={item.label}>
               <Icon name={['house', 'devices', 'folder-simple', 'gear-six'][index]} />
-            </a>
+            </Link>
           ))}
         </div>
         <button type="button" className="tab-solo tab-solo--upload" aria-label="Upload" onClick={() => inputRef.current?.click()}>
