@@ -6,6 +6,7 @@ import '../data/database.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
 import 'upload_progress_provider.dart';
+import 'control_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:open_file/open_file.dart';
@@ -61,7 +62,7 @@ class SyncNotifier extends StateNotifier<AsyncValue<List<LocalFile>>> {
       try {
         await _api.uploadFile(
           file, 
-          'flutter-synce',
+          await _api.deviceId(),
           onProgress: (sent, total) {
             _ref.read(uploadProgressProvider.notifier).updateProgress(fileId, sent, total);
           },
@@ -186,6 +187,7 @@ class SyncNotifier extends StateNotifier<AsyncValue<List<LocalFile>>> {
       
       // 6. Save sync timestamp
       await prefs.setInt('lastSyncTime', syncTime.millisecondsSinceEpoch);
+      _ref.read(lastSyncProvider.notifier).state = syncTime;
       print('Saved last sync time: $syncTime');
       
       // 7. Reload local file list
