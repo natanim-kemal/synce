@@ -60,7 +60,7 @@ class FoldersPage extends ConsumerWidget {
                     icon: Ph.plus, compact: true, onPressed: () => showNewFolderDialog(context, ref)),
               ]),
             ),
-            _FolderTableHeader(),
+            if (folders.valueOrNull?.isNotEmpty ?? false) _FolderTableHeader(),
             Expanded(child: content),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 18),
