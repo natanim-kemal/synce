@@ -78,9 +78,6 @@ export default function LibraryPage() {
           <button type="button" className="icon-btn" onClick={toggleSync} aria-label={paused ? 'Resume sync' : 'Pause sync'}>
             <Icon name={paused ? 'play' : 'pause'} />
           </button>
-          <a className="icon-btn" href="/settings" aria-label="Settings">
-            <Icon name="gear-six" />
-          </a>
         </div>
         <div className={`thread${paused ? ' thread--paused' : ''}`} />
         <div className="sync-meta">
