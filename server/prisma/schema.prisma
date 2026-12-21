@@ -14,6 +14,35 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   files     File[]
+  devices   Device[]
+}
+
+enum DeviceStatus {
+  PENDING
+  APPROVED
+  REVOKED
+}
+
+model Device {
+  id               String       @id @default(uuid())
+  userId           String?
+  name             String
+  platform         String
+  engineDeviceId   String?
+  engineVersion    String?
+  status           DeviceStatus @default(PENDING)
+  pairingCode      String?      @unique
+  pairingExpiresAt DateTime?
+  tokenHash        String?      @unique
+  lastSeenAt       DateTime?
+  approvedAt       DateTime?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
 }
 
 model File {
