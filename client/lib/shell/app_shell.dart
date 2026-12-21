@@ -149,39 +149,46 @@ class _DesktopTopBar extends ConsumerWidget {
     final index = ref.watch(navigationProvider);
     const labels = ['Library', 'Devices', 'Folders', 'Settings'];
 
-    return Container(
-      height: 68,
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.hairline))),
-      child: Row(children: [
-        Text('Synce', style: SynceText.wordmark(p.ink)),
-        const SizedBox(width: 20),
-        for (var i = 0; i < labels.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(right: 2),
-            child: TextButton(
-              onPressed: () => ref.read(navigationProvider.notifier).state = i,
-              style: TextButton.styleFrom(
-                foregroundColor: index == i ? p.blueInk : p.muted,
-                backgroundColor: index == i ? p.blueTint : Colors.transparent,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                minimumSize: const Size(0, 36),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                textStyle: SynceText.label(index == i ? p.blueInk : p.muted),
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1000),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Container(
+            height: 68,
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.hairline))),
+            child: Row(children: [
+              Text('Synce', style: SynceText.wordmark(p.ink)),
+              const SizedBox(width: 20),
+              for (var i = 0; i < labels.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(right: 2),
+                  child: TextButton(
+                    onPressed: () => ref.read(navigationProvider.notifier).state = i,
+                    style: TextButton.styleFrom(
+                      foregroundColor: index == i ? p.blueInk : p.muted,
+                      backgroundColor: index == i ? p.blueTint : Colors.transparent,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      minimumSize: const Size(0, 36),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      textStyle: SynceText.label(index == i ? p.blueInk : p.muted),
+                    ),
+                    child: Text(labels[i]),
+                  ),
+                ),
+              const Spacer(),
+              const SyncControlButton(),
+              SynceIconButton(
+                icon: Ph.gearSix,
+                tooltip: 'Settings',
+                onPressed: () => ref.read(navigationProvider.notifier).state = 3,
               ),
-              child: Text(labels[i]),
-            ),
+              const SizedBox(width: 8),
+              const _UploadAction(expanded: true),
+            ]),
           ),
-        const Spacer(),
-        const SyncControlButton(),
-        SynceIconButton(
-          icon: Ph.gearSix,
-          tooltip: 'Settings',
-          onPressed: () => ref.read(navigationProvider.notifier).state = 3,
         ),
-        const SizedBox(width: 8),
-        const _UploadAction(expanded: true),
-      ]),
+      ),
     );
   }
 }
@@ -192,8 +199,7 @@ class SyncControlButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = SyncePalette.of(context);
-    final state = ref.watch(syncStateProvider);
-    final paused = state.valueOrNull == 'PAUSED';
+    final paused = ref.watch(syncStateProvider).valueOrNull == 'PAUSED';
     return SynceIconButton(
       icon: paused ? Ph.play : Ph.pause,
       tooltip: paused ? 'Resume sync' : 'Pause sync',
