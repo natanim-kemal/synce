@@ -38,7 +38,7 @@ export function AuthCover({
           <div className="cover-shade" />
           <div className="art-content">
             <div className="cover-mark">
-              <img src="/icon.png" alt="Synce" />
+              <img src="/synce.png" alt="Synce" />
             </div>
             <div className="cover-brand">Synce</div>
             <h2>Every paper, on every device.</h2>
