@@ -5,8 +5,8 @@ import type { Duplex } from 'node:stream';
 import type { RawData } from 'ws';
 import { WebSocket, WebSocketServer } from 'ws';
 import type { SyncState } from '@prisma/client';
-import { hashToken } from '../devices/devices.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { hashToken } from '../devices/device-token';
 
 type AgentConnection = {
     socket: WebSocket;
