@@ -43,7 +43,7 @@ export default function DevicesPage() {
   const count = devices?.length ?? 0;
   const pending = devices?.filter((device) => device.status === 'PENDING').length ?? 0;
 
-  const list = devices === null ? (
+  const list = error ? null : devices === null ? (
     <div className="dpage-empty muted">Loading...</div>
   ) : devices.length === 0 ? (
     <div className="empty-state">

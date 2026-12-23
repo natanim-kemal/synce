@@ -41,7 +41,7 @@ export default function FoldersPage() {
   };
 
   const count = folders?.length ?? 0;
-  const list = folders === null ? (
+  const list = error ? null : folders === null ? (
     <div className="dpage-empty muted">Loading...</div>
   ) : folders.length === 0 ? (
     <div className="empty-state">
