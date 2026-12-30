@@ -44,6 +44,10 @@
   box-sizing: border-box;
 }
 
+html {
+  zoom: 0.75;
+}
+
 html,
 body {
   margin: 0;
@@ -106,6 +110,50 @@ body {
   max-width: 1440px;
   margin: 0 auto;
   padding: 36px 32px 8px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  padding: 0 32px;
+  background: color-mix(in srgb, var(--board) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  margin-right: 8px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topbar nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.topbar nav a:hover {
+  color: var(--on-surface);
+  background: var(--surface);
 }
 
 .board-header h1 {
