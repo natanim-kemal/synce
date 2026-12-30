@@ -17,10 +17,9 @@
 <header class="topbar">
   <span class="wordmark">Synce</span>
   <nav>
-    <a href="index.html">Screens v1</a>
-    <a href="system.html">Design system</a>
-    <a href="home.html">Home</a>
-    <a href="screens.html">Screens v2</a>
+    <a href="index.html">Old design</a>
+    <a href="system.html">New design system</a>
+    <a href="screens.html">New design</a>
   </nav>
   <div class="theme-switch" role="group" aria-label="Theme">
     <button class="seg is-active" data-theme-set="light">Light</button>
@@ -29,11 +28,246 @@
 </header>
 
 <div class="board-head">
-  <h1>Devices, Folders, Settings, Auth</h1>
-  <p>The rest of the app on the v2 system: control-plane screens, the sign-in flow, and their web layouts.</p>
+  <h1>New design</h1>
+  <p>Every screen in the new design: auth, the home library on mobile, the control plane, and their web layouts.</p>
 </div>
 
 <main class="board">
+
+  <div style="width: 100%; display: flex; align-items: baseline; gap: 16px; padding-top: 8px">
+    <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Auth</h2>
+    <p style="margin: 0; color: var(--muted); font-size: 13px">Sign in and create an account. Mobile first.</p>
+  </div>
+
+  <!-- Login -->
+  <div class="frame-wrap">
+    <div class="phone phone--cover">
+      <div class="cover">
+        <div class="cover-collage" aria-hidden="true">
+          <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
+        </div>
+        <div class="cover-shade"></div>
+        <div class="cover-content">
+          <div class="cover-mark"><img src="synce.png" alt="Synce"></div>
+          <div class="cover-brand">Synce</div>
+          <h2 class="cover-title">Every paper, on every device.</h2>
+          <button class="btn btn--google"><i class="ph ph-google-logo"></i> Continue with Google</button>
+          <div class="cover-or">or with email</div>
+          <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
+          <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
+          <button class="btn btn--primary btn--block">Log in</button>
+          <div class="cover-foot">New here? <a href="#">Create an account</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Login</strong><span>Google OAuth · email + password</span></div>
+  </div>
+
+  <!-- Register -->
+  <div class="frame-wrap">
+    <div class="phone phone--cover">
+      <div class="cover">
+        <div class="cover-collage" aria-hidden="true">
+          <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
+          <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
+        </div>
+        <div class="cover-shade"></div>
+        <div class="cover-content">
+          <div class="cover-mark"><img src="synce.png" alt="Synce"></div>
+          <div class="cover-brand">Synce</div>
+          <h2 class="cover-title">Start with one paper. Keep them all.</h2>
+          <button class="btn btn--google"><i class="ph ph-google-logo"></i> Sign up with Google</button>
+          <div class="cover-or">or with email</div>
+          <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
+          <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
+          <button class="btn btn--primary btn--block">Create account</button>
+          <div class="cover-foot">Already have an account? <a href="#">Log in</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Create account</strong><span>Google OAuth · email + password</span></div>
+  </div>
+
+  <div style="width: 100%; display: flex; align-items: baseline; gap: 16px; padding-top: 8px">
+    <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Home</h2>
+    <p style="margin: 0; color: var(--muted); font-size: 13px">The library on mobile: loaded, empty, paused with a device waiting, and uploading.</p>
+  </div>
+
+  <!-- Library -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="home-head">
+          <span class="home-title">Synce</span>
+          <button class="icon-btn"><i class="ph ph-pause"></i></button>
+        </div>
+        <div class="thread"></div>
+        <div class="sync-meta"><span>Synced 2 minutes ago</span><span class="mono">4 files</span></div>
+      </div>
+      <div class="screen-body">
+        <div class="list list--scroll">
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">contract-final.pdf</span></div><div class="row-sub">Last modified 12/15/2025</div></div>
+            <div class="row-trail">1.2 MB</div>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">tax-2025.pdf</span></div><div class="row-sub">Last modified today, 14:32</div></div>
+            <div class="row-trail">240.3 KB</div>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">scans-merged.pdf</span></div><div class="row-sub">Last modified 11/28/2025</div></div>
+            <div class="row-trail">3.8 MB</div>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">lease-agreement.pdf</span></div><div class="row-sub">Last modified 10/03/2025</div></div>
+            <div class="row-trail">640.1 KB</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab tab--active"><i class="ph ph-house"></i></span><span class="tab"><i class="ph ph-devices"></i></span><span class="tab"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+    </div>
+    <div class="caption"><strong>Library</strong><span>home_page.dart · files loaded</span></div>
+  </div>
+
+  <!-- Empty -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="home-head">
+          <span class="home-title">Synce</span>
+          <button class="icon-btn"><i class="ph ph-pause"></i></button>
+        </div>
+        <div class="thread"></div>
+        <div class="sync-meta"><span>Synced just now</span><span class="mono">0 files</span></div>
+      </div>
+      <div class="screen-body">
+        <div class="empty">
+          <div class="halo"><i class="ph ph-books"></i></div>
+          <div class="title">No PDF files yet</div>
+          <div class="sub">Upload a PDF from this device, or let one of your paired devices bring it over.</div>
+          <button class="btn btn--primary"><i class="ph ph-upload-simple"></i> Upload PDF</button>
+        </div>
+      </div>
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab tab--active"><i class="ph ph-house"></i></span><span class="tab"><i class="ph ph-devices"></i></span><span class="tab"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+    </div>
+    <div class="caption"><strong>Empty library</strong><span>home_page.dart · _EmptyState</span></div>
+  </div>
+
+  <!-- Paused + pending device -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="home-head">
+          <span class="home-title">Synce</span>
+          <button class="icon-btn"><i class="ph ph-play"></i></button>
+        </div>
+        <div class="thread thread--paused"></div>
+        <div class="sync-meta sync-meta--paused"><span>Sync paused</span><span class="mono">3 files</span></div>
+        <div class="banner">
+          <i class="ph ph-devices"></i>
+          <div class="banner-main">
+            <div class="banner-title">Pixel 8 wants to pair</div>
+            <div class="banner-sub">Android · code F7K2QD</div>
+          </div>
+          <button class="btn btn--primary btn--compact">Review</button>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="list list--scroll">
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">contract-final.pdf</span></div><div class="row-sub">Last modified 12/15/2025</div></div>
+            <div class="row-trail">1.2 MB</div>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">tax-2025.pdf</span></div><div class="row-sub">Last modified today, 14:32</div></div>
+            <div class="row-trail">240.3 KB</div>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">scans-merged.pdf</span></div><div class="row-sub">Last modified 11/28/2025</div></div>
+            <div class="row-trail">3.8 MB</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab tab--active"><i class="ph ph-house"></i></span><span class="tab"><i class="ph ph-devices"></i></span><span class="tab"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+    </div>
+    <div class="caption"><strong>Paused + device waiting</strong><span>/sync/state · /sync/devices</span></div>
+  </div>
+
+  <!-- Uploading -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="phone-top">
+        <div class="home-head">
+          <span class="home-title">Synce</span>
+          <button class="icon-btn"><i class="ph ph-pause"></i></button>
+        </div>
+        <div class="thread"></div>
+        <div class="sync-meta"><span>Uploading 2 files</span><span class="mono">42%</span></div>
+      </div>
+      <div class="screen-body">
+        <div class="stack-gap">
+          <div class="progress-card">
+            <p class="progress-name">project-brief.pdf</p>
+            <div class="progress-row"><div class="progress"><i style="width: 42%"></i></div><span class="progress-pct">42%</span></div>
+          </div>
+          <div class="progress-card">
+            <p class="progress-name">invoice-042.pdf</p>
+            <div class="progress-row"><div class="progress"><i style="width: 100%; background: var(--success)"></i></div><span class="progress-pct" style="color: var(--success)">✓ done</span></div>
+          </div>
+        </div>
+        <div class="list list--scroll">
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">contract-final.pdf</span></div><div class="row-sub">Last modified 12/15/2025</div></div>
+            <div class="row-trail">1.2 MB</div>
+          </div>
+          <div class="row">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">tax-2025.pdf</span></div><div class="row-sub">Last modified today, 14:32</div></div>
+            <div class="row-trail">240.3 KB</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tabbar-dock"><nav class="tabbar"><span class="tab tab--active"><i class="ph ph-house"></i></span><span class="tab"><i class="ph ph-devices"></i></span><span class="tab"><i class="ph ph-folder-simple"></i></span><span class="tab"><i class="ph ph-gear-six"></i></span></nav><span class="tab-solo tab-solo--upload"><i class="ph ph-upload-simple"></i></span></div>
+    </div>
+    <div class="caption"><strong>Uploading</strong><span>widgets/upload_progress_card.dart</span></div>
+  </div>
+
+  <div style="width: 100%; display: flex; align-items: baseline; gap: 16px; padding-top: 8px">
+    <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Control plane</h2>
+    <p style="margin: 0; color: var(--muted); font-size: 13px">Devices, folders and settings on mobile.</p>
+  </div>
 
   <!-- Devices -->
   <div class="frame-wrap">
@@ -283,79 +517,113 @@
     <div class="caption"><strong>Settings</strong><span>sync state · devices · folders · theme · account</span></div>
   </div>
 
-  <!-- Login -->
-  <div class="frame-wrap">
-    <div class="phone phone--cover">
-      <div class="cover">
-        <div class="cover-collage" aria-hidden="true">
-          <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
-        </div>
-        <div class="cover-shade"></div>
-        <div class="cover-content">
-          <div class="cover-mark"><img src="icon.png" alt="Synce"></div>
-          <div class="cover-brand">Synce</div>
-          <h2 class="cover-title">Every paper, on every device.</h2>
-          <button class="btn btn--google"><i class="ph ph-google-logo"></i> Continue with Google</button>
-          <div class="cover-or">or with email</div>
-          <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
-          <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
-          <button class="btn btn--primary btn--block">Log in</button>
-          <div class="cover-foot">New here? <a href="#">Create an account</a></div>
-        </div>
-      </div>
-    </div>
-    <div class="caption"><strong>Login</strong><span>Google OAuth · email + password</span></div>
-  </div>
-
-  <!-- Register -->
-  <div class="frame-wrap">
-    <div class="phone phone--cover">
-      <div class="cover">
-        <div class="cover-collage" aria-hidden="true">
-          <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
-          <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
-        </div>
-        <div class="cover-shade"></div>
-        <div class="cover-content">
-          <div class="cover-mark"><img src="icon.png" alt="Synce"></div>
-          <div class="cover-brand">Synce</div>
-          <h2 class="cover-title">Start with one paper. Keep them all.</h2>
-          <button class="btn btn--google"><i class="ph ph-google-logo"></i> Sign up with Google</button>
-          <div class="cover-or">or with email</div>
-          <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
-          <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
-          <button class="btn btn--primary btn--block">Create account</button>
-          <div class="cover-foot">Already have an account? <a href="#">Log in</a></div>
-        </div>
-      </div>
-    </div>
-    <div class="caption"><strong>Create account</strong><span>Google OAuth · email + password</span></div>
-  </div>
-
   <div style="width: 100%; display: flex; align-items: baseline; gap: 16px; padding-top: 8px">
     <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Web</h2>
     <p style="margin: 0; color: var(--muted); font-size: 13px">The same screens at desktop width, pointer density.</p>
+  </div>
+
+  <!-- Web · Login -->
+  <div class="frame-wrap" style="width: 100%">
+    <div class="desktop desktop--auth">
+      <div class="auth-web">
+        <div class="auth-web-art">
+          <div class="cover-collage" aria-hidden="true">
+            <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
+            <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
+          </div>
+          <div class="cover-shade"></div>
+          <div class="art-content">
+            <div class="cover-mark"><img src="synce.png" alt="Synce"></div>
+            <div class="cover-brand">Synce</div>
+            <h2>Every paper, on every device.</h2>
+          </div>
+        </div>
+        <div class="auth-web-form">
+          <div class="form-inner">
+            <h3>Welcome back</h3>
+            <p class="form-sub">Sign in to reach your library from any device.</p>
+            <button class="btn btn--google"><i class="ph ph-google-logo"></i> Continue with Google</button>
+            <div class="cover-or">or with email</div>
+            <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
+            <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
+            <button class="btn btn--primary btn--block">Log in</button>
+            <div class="cover-foot">New here? <a href="#">Create an account</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Web · Login</strong><span>split cover · form</span></div>
+  </div>
+
+  <!-- Web · Library -->
+  <div class="frame-wrap" style="width: 100%">
+    <div class="desktop">
+      <div class="home-head">
+        <span class="home-title" style="flex: none">Synce</span>
+        <nav class="nav-inline">
+          <a class="is-active" href="#">Library</a>
+          <a href="#">Devices</a>
+          <a href="#">Folders</a>
+          <a href="#">Settings</a>
+        </nav>
+        <div class="sync-actions">
+          <button class="icon-btn"><i class="ph ph-pause"></i></button>
+          <button class="btn btn--primary btn--compact"><i class="ph ph-upload-simple"></i> Upload</button>
+        </div>
+      </div>
+      <div class="thread"></div>
+      <div class="sync-meta"><span>Synced 2 minutes ago</span><span class="mono">4 files · 5.9 MB</span></div>
+      <div class="screen-body">
+        <div class="dhead"><span>Name</span><span>Last modified</span><span style="text-align: right">Size</span></div>
+        <div class="drow">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">contract-final.pdf</span></div><div class="row-sub">Synced on 2 devices</div></div>
+          </div>
+          <div class="dcell">12/15/2025</div>
+          <div class="dcell dcell--num">1.2 MB</div>
+        </div>
+        <div class="drow">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">tax-2025.pdf</span></div><div class="row-sub">Uploaded from this device</div></div>
+          </div>
+          <div class="dcell">Today, 14:32</div>
+          <div class="dcell dcell--num">240.3 KB</div>
+        </div>
+        <div class="drow">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">scans-merged.pdf</span></div><div class="row-sub">Synced on 2 devices</div></div>
+          </div>
+          <div class="dcell">11/28/2025</div>
+          <div class="dcell dcell--num">3.8 MB</div>
+        </div>
+        <div class="drow">
+          <div class="dcell-main">
+            <div class="tile"><i class="ph ph-file-pdf"></i></div>
+            <div class="row-main"><div class="row-title"><span class="name">lease-agreement.pdf</span></div><div class="row-sub">Synced on 1 device</div></div>
+          </div>
+          <div class="dcell">10/03/2025</div>
+          <div class="dcell dcell--num">640.1 KB</div>
+        </div>
+      </div>
+      <div class="desktop-foot">
+        <span>4 files · 5.9 MB</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; color: var(--blue-ink)"><i class="ph ph-cloud-check" style="font-size: 16px"></i> All devices up to date</span>
+      </div>
+    </div>
+    <div class="caption"><strong>Web · Library</strong><span>pointer density</span></div>
   </div>
 
   <!-- Web · Devices -->
@@ -371,7 +639,6 @@
         </nav>
         <div class="sync-actions">
           <button class="icon-btn"><i class="ph ph-pause"></i></button>
-          <button class="icon-btn"><i class="ph ph-gear-six"></i></button>
           <button class="btn btn--primary btn--compact"><i class="ph ph-upload-simple"></i> Upload</button>
         </div>
       </div>
@@ -429,7 +696,6 @@
         </nav>
         <div class="sync-actions">
           <button class="icon-btn"><i class="ph ph-pause"></i></button>
-          <button class="icon-btn"><i class="ph ph-gear-six"></i></button>
           <button class="btn btn--primary btn--compact"><i class="ph ph-upload-simple"></i> Upload</button>
         </div>
       </div>
@@ -487,7 +753,6 @@
         </nav>
         <div class="sync-actions">
           <button class="icon-btn"><i class="ph ph-pause"></i></button>
-          <button class="icon-btn"><i class="ph ph-gear-six"></i></button>
           <button class="btn btn--primary btn--compact"><i class="ph ph-upload-simple"></i> Upload</button>
         </div>
       </div>
@@ -566,49 +831,6 @@
       </div>
     </div>
     <div class="caption"><strong>Web · Settings</strong><span>two-column layout</span></div>
-  </div>
-
-  <!-- Web · Login -->
-  <div class="frame-wrap" style="width: 100%">
-    <div class="desktop desktop--auth">
-      <div class="auth-web">
-        <div class="auth-web-art">
-          <div class="cover-collage" aria-hidden="true">
-            <div class="paper-tile"><img src="books/clean-code.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/deep-work.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/design-patterns.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/atomic-habits.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/compilers.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/thinking-fast-and-slow.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/database-systems.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/mythical-man-month.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/pragmatic-programmer.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/computer-networks.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/introduction-to-algorithms.webp" alt=""></div>
-            <div class="paper-tile"><img src="books/art-of-computer-programming.webp" alt=""></div>
-          </div>
-          <div class="cover-shade"></div>
-          <div class="art-content">
-            <div class="cover-mark"><img src="icon.png" alt="Synce"></div>
-            <div class="cover-brand">Synce</div>
-            <h2>Every paper, on every device.</h2>
-          </div>
-        </div>
-        <div class="auth-web-form">
-          <div class="form-inner">
-            <h3>Welcome back</h3>
-            <p class="form-sub">Sign in to reach your library from any device.</p>
-            <button class="btn btn--google"><i class="ph ph-google-logo"></i> Continue with Google</button>
-            <div class="cover-or">or with email</div>
-            <div class="field field--dark"><i class="ph ph-envelope-simple"></i><input placeholder="Email"></div>
-            <div class="field field--dark"><i class="ph ph-lock-key"></i><input placeholder="Password" type="password"></div>
-            <button class="btn btn--primary btn--block">Log in</button>
-            <div class="cover-foot">New here? <a href="#">Create an account</a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="caption"><strong>Web · Login</strong><span>split cover · form</span></div>
   </div>
 
 </main>
