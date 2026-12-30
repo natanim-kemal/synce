@@ -60,6 +60,10 @@
   box-sizing: border-box;
 }
 
+html {
+  zoom: 0.75;
+}
+
 html,
 body {
   margin: 0;
@@ -123,6 +127,7 @@ body {
   color: var(--ink);
   background: var(--surface-2);
 }
+
 
 .theme-switch {
   display: inline-flex;
